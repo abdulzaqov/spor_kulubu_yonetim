@@ -1,0 +1,29 @@
+import hashlib
+import os
+import datetime
+import time
+from app.core.data_manager import DataManager
+from app.core.logger import system_logger
+from app.core.constants import FILE_USERS, ROLE_ADMIN, ROLE_USER, MENU_AUTH_TITLE, MSG_ERR_AUTH_FAILED, MSG_SUCCESS_LOGIN, MSG_SUCCESS_LOGOUT, DATETIME_FMT
+
+# Kullanıcı kimlik doğrulama, yetkilendirme ve oturum yönetimini sağlayan servis.
+# Güvenlik gereği şifreler düz metin olarak değil, SHA-256 ile hashlenerek saklanır.
+class AuthManager:
+    
+    DATA_FILE = FILE_USERS
+    MIN_PASSWORD_LENGTH = 6
+    MAX_LOGIN_ATTEMPTS = 3
+    
+    # Varsayılan Admin Hesabı
+    DEFAULT_ADMIN = {
+        "username": "admin",
+        "password_hash": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918", # 'admin' şifresinin SHA256 hali
+        "role": ROLE_ADMIN,
+        "created_at": "2025-01-01 00:00:00",
+        "last_login": None,
+        "is_active": True
+    }
+
+    def __init__(self):
+        self._current_user = None
+        self._login_attempts = 0
