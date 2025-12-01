@@ -36,3 +36,41 @@ class MemberManager(BaseManager):
     def get_bmi_category_limits(cls, category_name):
         # BMI kategori limitlerini döndür
         return cls.BMI_CATEGORIES.get(category_name.upper(), (0, 0))
+
+    # --- ENCAPSULATION ---
+    
+    @property
+    def members(self):
+        return self._members
+
+    @members.setter
+    def members(self, value):
+        if isinstance(value, list):
+            self._members = value
+        else:
+            print("[HATA] Üye listesi sadece 'list' veri tipi olabilir.")
+
+    # --- YARDIMCI METOTLAR ---
+
+    def _load_members_from_file(self):
+        # Dosyadan üyeleri yükle
+        print(f"[DEBUG] {self.DATA_FILE} okunuyor...")
+        raw_data = DataManager.load_data(self.DATA_FILE)
+        
+        member_list = []
+        if not raw_data:
+            print("[DEBUG] Dosya boş veya okunamadı.")
+            return member_list
+
+        for item in raw_data:
+            try:
+                member_obj = Member.from_dict(item)
+                member_list.append(member_obj)
+            except Exception as e:
+                print(f"[HATA DETAYI] Kayıt atlandı: {e}")
+        
+        print(f"[DEBUG] Toplam {len(member_list)} üye hafızaya alındı.")
+        return member_list
+
+    def _save_members_to_file(self):
+        # Üyeleri dosyaya kaydet

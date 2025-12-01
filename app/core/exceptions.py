@@ -27,3 +27,31 @@ class MemberNotFoundException(SKYSBaseException):
 
 class InvalidMemberDataException(SKYSBaseException):
     """
+    Üye bilgileri (Ad, Soyad, TC vb.) validasyon kurallarına uymadığında fırlatılır.
+    
+    Örnek: İsimde rakam olması, TC'nin 11 hane olmaması.
+    """
+    pass
+
+class DuplicateMemberException(SKYSBaseException):
+    """
+    Zaten kayıtlı olan bir üye (örn: Aynı Email) tekrar eklenmeye çalışıldığında fırlatılır.
+    """
+    pass
+
+# --- FİNANS MODÜLÜ HATALARI ---
+
+class InsufficientFundsException(SKYSBaseException):
+    """
+    Gider eklerken kasa bakiyesi yetersizse fırlatılır (Opsiyonel kontrol).
+    """
+    pass
+
+class InvalidTransactionException(SKYSBaseException):
+    """
+    Finansal işlem tutarı negatif veya formatı hatalı olduğunda fırlatılır.
+    """
+    pass
+
+# --- İK MODÜLÜ HATALARI ---
+

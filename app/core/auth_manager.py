@@ -27,3 +27,31 @@ class AuthManager:
     def __init__(self):
         self._current_user = None
         self._login_attempts = 0
+        self._users = self._load_users()
+        
+        # Eğer hiç kullanıcı yoksa varsayılan admini oluştur
+        if not self._users:
+            self._create_default_admin()
+
+    # --- STATIC VE CLASS METOTLAR ---
+
+    @staticmethod
+    def hash_password(password):
+        """Şifreyi SHA-256 algoritması ile şifreler."""
+        if not password:
+            return ""
+        encoded = password.encode('utf-8')
+        return hashlib.sha256(encoded).hexdigest()
+
+    @classmethod
+    def get_security_policy(cls):
+        return f"Şifreler en az {cls.MIN_PASSWORD_LENGTH} karakter olmalı ve hashlenerek saklanmalıdır."
+
+    # --- ENCAPSULATION ---
+
+    @property
+    def current_user(self):
+        return self._current_user
+
+    @property
+    def is_authenticated(self):

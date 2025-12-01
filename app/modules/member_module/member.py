@@ -32,3 +32,37 @@ class Member:
     # Static metodlar
 
     @staticmethod
+    def validate_email_format(email_str):
+        if not email_str or "@" not in str(email_str) or "." not in str(email_str):
+            return False
+        if len(email_str) < 5:
+            return False
+        return True
+
+    @classmethod
+    def get_valid_membership_types(cls):
+        return cls.VALID_MEMBERSHIP_TYPES
+
+    # Property'ler ve setter'lar
+
+    @property
+    def member_id(self):
+        return self._member_id
+
+    @property
+    def name(self):
+        return self._name.capitalize() if self._name else ""
+
+    @name.setter
+    def name(self, value):
+        print(f"[DEBUG] İsim güncelleniyor... Gelen değer: {value}")
+        if not value:
+            print(f"[HATA] {ERR_MEMBER_NAME_EMPTY}")
+            raise ValueError(ERR_MEMBER_NAME_EMPTY)
+        
+        clean_val = str(value).strip()
+        if len(clean_val) < 2:
+            print(f"[HATA] {ERR_MEMBER_NAME_TOO_SHORT}")
+            raise ValueError(ERR_MEMBER_NAME_TOO_SHORT)
+            
+        if any(char.isdigit() for char in clean_val):
