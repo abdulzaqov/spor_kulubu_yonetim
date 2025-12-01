@@ -19,3 +19,24 @@ class DashboardManager:
     
     BAR_CHAR = "█"
     EMPTY_CHAR = "░"
+    
+    def __init__(self):
+        """
+        DashboardManager başlatıcısı.
+        Gerekli olan AnalyticsManager örneğini oluşturur.
+        """
+        self._analytics = AnalyticsManager()
+
+    # --- STATIC VE CLASS METOTLAR ---
+
+    @staticmethod
+    def normalize_value(value, max_val, scale=20):
+        """
+        Verilen sayısal değeri, grafik genişliğine göre normalize eder (ölçekler).
+
+        Örnek:
+        Eğer maksimum değer 100 ise ve grafiğimiz 20 birim genişliğindeyse:
+        - 50 değeri -> 10 birimlik çubuğa dönüşür.
+        - 100 değeri -> 20 birimlik çubuğa dönüşür.
+
+        Args:

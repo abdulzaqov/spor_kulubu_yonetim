@@ -27,3 +27,31 @@ class FacilityManager(BaseManager):
             return True
         except ValueError:
             return False
+
+    @classmethod
+    def get_rules(cls):
+        return "1. Ekipmanlara zarar vermeyin.\n2. Rezervasyon saatlerine uyun."
+
+    # --- ENCAPSULATION (Madde h) ---
+
+    @property
+    def resources(self):
+        return self._resources
+
+    @resources.setter
+    def resources(self, value):
+        if isinstance(value, list):
+            self._resources = value
+        else:
+            print("[HATA] Envanter listesi hatalı.")
+
+    def _load_resources(self):
+        raw_data = DataManager.load_data(self.DATA_FILE)
+        res_list = []
+        print("[TESİS] Veriler yükleniyor...")
+        for item in raw_data:
+            try:
+                obj = create_resource_from_dict(item)
+                res_list.append(obj)
+            except Exception as e:
+                print(f"[HATA] Envanter yükleme hatası: {e}")

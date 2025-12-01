@@ -24,3 +24,28 @@ class DataSeeder:
     NAMES = [
         "Ahmet", "Mehmet", "Mustafa", "Ali", "Veli", "Hasan", "Hüseyin", "İbrahim", "İsmail", "Osman",
         "Yusuf", "Murat", "Ömer", "Ramazan", "Halil", "Süleyman", "Abdullah", "Mahmut", "Salih", "Recep",
+        "Fatih", "Kadir", "Emre", "Hakan", "Adem", "Kemal", "Yaşar", "Bekir", "Musa", "Metin",
+        "Ayşe", "Fatma", "Emine", "Hatice", "Zeynep", "Elif", "Meryem", "Şerife", "Zehra", "Sultan",
+        "Hanife", "Merve", "Havva", "Zeliha", "Esra", "Fadime", "Özlem", "Hacer", "Yasemin", "Hülya",
+        "Sema", "Sevim", "Gülten", "Nesrin", "Aysel", "Leyla", "Derya", "Filiz", "Aslı", "Dilek",
+        "Caner", "Taner", "Soner", "Zafer", "Muzaffer", "Cevdet", "Necdet", "Hikmet", "Fikret", "Servet"
+    ]
+    
+    SURNAMES = [
+        "Yılmaz", "Kaya", "Demir", "Çelik", "Şahin", "Yıldız", "Yıldırım", "Öztürk", "Aydın", "Özdemir",
+        "Arslan", "Doğan", "Kılıç", "Aslan", "Çetin", "Kara", "Koç", "Kurt", "Özkan", "Şimşek",
+        "Polat", "Özcan", "Korkmaz", "Çakır", "Erdoğan", "Yavuz", "Can", "Acar", "Şen", "Aktaş",
+        "Güler", "Yalçın", "Güneş", "Bozkurt", "Bulut", "Keskin", "Ünal", "Turan", "Gül", "Özer",
+        "Işık", "Kaplan", "Avcı", "Sarı", "Tekin", "Taş", "Köse", "Yüksel", "Ateş", "Aksoy"
+    ]
+
+    MEMBERSHIPS = [MEMBERSHIP_GOLD, MEMBERSHIP_SILVER, MEMBERSHIP_BRONZE, "Platin", MEMBERSHIP_STUDENT]
+
+    def __init__(self):
+        print("--- VERİ ÜRETİM MOTORU (SEEDER) BAŞLATILIYOR ---")
+        # Encapsulation için gizli değişkenler
+        self._member_mgr = MemberManager()
+        self._hr_mgr = HRManager()
+        self._facility_mgr = FacilityManager()
+        self._finance_mgr = FinanceManager()
+        self._generated_count = 0

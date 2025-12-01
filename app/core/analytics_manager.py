@@ -30,3 +30,35 @@ class AnalyticsManager(BaseManager):
 
         Analiz işlemlerinin yapılabilmesi için gerekli olan alt modül yöneticilerini
         (MemberManager, FinanceManager, HRManager) başlatır ve hafızaya alır.
+        Bu işlem, 'Dependency Injection' benzeri bir yapıyla modüller arası
+        bağımlılığı yönetir.
+        """
+        self._mm = MemberManager()
+        self._fm = FinanceManager()
+        self._hrm = HRManager()
+
+    # --- STATIC VE CLASS METOTLAR ---
+
+    @staticmethod
+    def calculate_growth(current, previous):
+        """
+        İki sayısal değer arasındaki büyüme veya küçülme yüzdesini hesaplar.
+
+        Formül: ((Yeni Değer - Eski Değer) / Eski Değer) * 100
+
+        Bu metot, özellikle finansal tablolarda "Geçen aya göre değişim"
+        gibi metrikleri hesaplamak için kullanılır.
+
+        Args:
+            current (float): Mevcut (yeni) değer.
+            previous (float): Önceki (eski) değer.
+
+        Returns:
+            float: Büyüme yüzdesi. Eğer önceki değer 0 ise ve yeni değer pozitifse 100.0 döner.
+        """
+        if previous == 0:
+            return 100.0 if current > 0 else 0.0
+        return ((current - previous) / previous) * 100
+
+    @classmethod
+    def get_targets(cls):

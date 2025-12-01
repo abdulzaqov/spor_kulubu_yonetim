@@ -24,3 +24,28 @@ class Resource:
 
     @property
     def resource_id(self):
+        return self._id
+
+    @property
+    def name(self):
+        return self._name.upper()
+    
+    @property
+    def status(self):
+        return self._status
+
+    @status.setter
+    def status(self, value):
+        print(f"[ENVANTER] Durum değişikliği isteği: {value}")
+        if value not in self.VALID_STATUSES:
+            print(f"[UYARI] Geçersiz durum '{value}' tespit edildi.")
+            print(f"[SİSTEM] Otomatik olarak 'Aktif' atandı.")
+            self._status = "Aktif"
+        else:
+            # Durum değişimi varsa logla
+            if hasattr(self, '_status') and self._status != value:
+                print(f"[BİLGİ] Durum değişti: {self._status} -> {value}")
+                if value == "Arızalı":
+                    print("[ACİL] Teknik servis bilgilendirilmeli.")
+                elif value == "Bakımda":
+                    print("[BİLGİ] Rezervasyonlara kapatıldı.")
