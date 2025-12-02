@@ -55,3 +55,31 @@ class AuthManager:
 
     @property
     def is_authenticated(self):
+        return self._current_user is not None
+
+    # --- İŞLEVSEL METOTLAR ---
+
+    def _load_users(self):
+        """Kullanıcı veritabanını yükler."""
+        print("[AUTH] Kullanıcı veritabanı başlatılıyor...")
+        data = DataManager.load_data(self.DATA_FILE)
+        return data if data else []
+
+    def _save_users(self):
+        """Kullanıcı veritabanını kaydeder."""
+        DataManager.save_data(self.DATA_FILE, self._users)
+
+    def _create_default_admin(self):
+        print("[AUTH] İlk kurulum: Yönetici hesabı oluşturuluyor...")
+        self._users.append(self.DEFAULT_ADMIN)
+        self._save_users()
+
+    def login(self):
+        """
+        Kullanıcı oturum açma sürecini yöneten ana metot.
+
+        Güvenlik Protokolleri:
+        1. Kullanıcıdan alınan şifre anında SHA-256 algoritması ile hashlenir.
+        2. Veritabanındaki kayıtlı hash ile karşılaştırılır (Asla düz metin kıyaslanmaz).
+        3. Brute-Force (Kaba Kuvvet) saldırılarını engellemek için her denemede
+           yapay bir gecikme (time.sleep) uygulanır.

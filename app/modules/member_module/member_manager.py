@@ -74,3 +74,41 @@ class MemberManager(BaseManager):
 
     def _save_members_to_file(self):
         # Üyeleri dosyaya kaydet
+        data_to_save = [m.to_dict() for m in self.members]
+        if DataManager.save_data(self.DATA_FILE, data_to_save):
+            return True
+        else:
+            self.show_error_message("Veriler kaydedilemedi!")
+            return False
+
+    def _find_member_obj(self, member_id):
+        # ID'ye göre üye bul
+        for m in self.members:
+            if m.member_id == member_id:
+                return m
+        return None
+
+    # --- SOYUT METOTLARIN UYGULANMASI ---
+
+    def add_item(self, **kwargs):
+        # Yeni üye ekleme fonksiyonu
+        print("\n--- Yeni Üye Kaydı ---")
+        
+        name = kwargs.get("name")
+        surname = kwargs.get("surname")
+        phone = kwargs.get("phone")
+        email = kwargs.get("email")
+        birth_year = kwargs.get("birth_year")
+        weight = kwargs.get("weight")
+        height = kwargs.get("height")
+        m_type = kwargs.get("membership_type")
+
+        if not name or not surname:
+            self.show_error_message("Ad ve Soyad alanları zorunludur.")
+            return
+
+        new_id = BaseManager.generate_unique_id()
+        reg_date = BaseManager.get_current_timestamp_str()
+
+        try:
+            new_member = Member(

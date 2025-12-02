@@ -55,3 +55,32 @@ class InvalidTransactionException(SKYSBaseException):
 
 # --- İK MODÜLÜ HATALARI ---
 
+class StaffNotFoundException(SKYSBaseException):
+    """
+    İstenen personel ID'si sistemde bulunamadığında fırlatılır.
+    """
+    pass
+
+class InvalidSalaryException(SKYSBaseException):
+    """
+    Maaş, asgari ücretin altında girildiğinde veya negatif olduğunda fırlatılır.
+    """
+    pass
+
+# --- TESİS MODÜLÜ HATALARI ---
+
+class ResourceUnavailableException(SKYSBaseException):
+    """
+    Bir saha veya ekipman 'Bakımda' veya 'Arızalı' durumundaysa ve
+    işlem yapılmak isteniyorsa fırlatılır.
+    """
+    pass
+
+class ReservationConflictException(SKYSBaseException):
+    """
+    Seçilen tarih ve saatte saha zaten doluysa fırlatılır.
+    Rezervasyon çakışmalarını önlemek için kritiktir.
+    """
+    pass
+
+# --- GÜVENLİK HATALARI ---

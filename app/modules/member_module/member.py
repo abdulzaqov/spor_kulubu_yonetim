@@ -66,3 +66,36 @@ class Member:
             raise ValueError(ERR_MEMBER_NAME_TOO_SHORT)
             
         if any(char.isdigit() for char in clean_val):
+             print("[HATA] İsimde rakam tespit edildi.")
+             raise ValueError("İsim rakam içeremez.")
+        
+        self._name = clean_val
+        print(f"[BAŞARILI] İsim atandı: {self._name}")
+
+    @property
+    def surname(self):
+        return self._surname.upper() if self._surname else ""
+
+    @surname.setter
+    def surname(self, value):
+        print(f"[DEBUG] Soyisim doğrulanıyor... Gelen değer: {value}")
+        if not value:
+            print(f"[HATA] {ERR_MEMBER_SURNAME_EMPTY}")
+            raise ValueError(ERR_MEMBER_SURNAME_EMPTY)
+            
+        clean_val = str(value).strip()
+        if len(clean_val) < 2:
+            print(f"[HATA] {ERR_MEMBER_SURNAME_EMPTY}")
+            raise ValueError(ERR_MEMBER_SURNAME_EMPTY)
+            
+        self._surname = clean_val
+        print(f"[BAŞARILI] Soyisim güncellendi: {self._surname}")
+
+    @property
+    def phone(self):
+        return self._phone
+
+    @phone.setter
+    def phone(self, value):
+        print(f"[SİSTEM] Telefon numarası formatlanıyor: {value}")
+        val_str = str(value).replace(" ", "").replace("-", "")
