@@ -83,3 +83,31 @@ class AuthManager:
         2. Veritabanındaki kayıtlı hash ile karşılaştırılır (Asla düz metin kıyaslanmaz).
         3. Brute-Force (Kaba Kuvvet) saldırılarını engellemek için her denemede
            yapay bir gecikme (time.sleep) uygulanır.
+        4. Maksimum hatalı giriş denemesi (MAX_LOGIN_ATTEMPTS) aşılırsa sistem kilitlenir.
+
+        Returns:
+            bool: Giriş başarılıysa True, başarısızsa veya bloke ise False döner.
+        """
+        
+        """Kullanıcı giriş süreci."""
+        print("\n" + "="*40)
+        print(f"      {MENU_AUTH_TITLE}")
+        print("="*40)
+        
+        while self._login_attempts < self.MAX_LOGIN_ATTEMPTS:
+            username = input("Kullanıcı Adı : ").strip()
+            password = input("Şifre         : ").strip()
+            
+            # Boş giriş kontrolü
+            if not username or not password:
+                print("[HATA] Alanlar boş bırakılamaz.")
+                continue
+
+            user_record = self._find_user(username)
+            
+            # Simüle edilmiş ağ gecikmesi (Güvenlik için brute-force engelleme)
+            time.sleep(0.5)
+            
+            if user_record:
+                # Şifre kontrolü
+                input_hash = self.hash_password(password)

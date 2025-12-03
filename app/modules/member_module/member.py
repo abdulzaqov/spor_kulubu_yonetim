@@ -99,3 +99,37 @@ class Member:
     def phone(self, value):
         print(f"[SİSTEM] Telefon numarası formatlanıyor: {value}")
         val_str = str(value).replace(" ", "").replace("-", "")
+        
+        # Sadece rakam kontrolü
+        if not val_str.isdigit():
+             print(f"[HATA] {ERR_MEMBER_PHONE_DIGIT}")
+             raise ValueError(ERR_MEMBER_PHONE_DIGIT)
+        
+        # Uzunluk kontrolü
+        if len(val_str) < 10:
+            print(f"[HATA] {ERR_MEMBER_PHONE_LEN}")
+            raise ValueError(ERR_MEMBER_PHONE_LEN)
+        
+        if len(val_str) > 15:
+            print("[HATA] Numara çok uzun, uluslararası format hatası olabilir.")
+            raise ValueError("Telefon numarası çok uzun.")
+
+        self._phone = val_str
+        print("[BAŞARILI] Telefon kaydedildi.")
+
+    @property
+    def email(self):
+        return self._email
+
+    @email.setter
+    def email(self, value):
+        print(f"[KONTROL] Email adresi sorgulanıyor: {value}")
+        if not self.validate_email_format(value):
+             print(f"[HATA] {ERR_MEMBER_EMAIL_FORMAT}")
+             raise ValueError(ERR_MEMBER_EMAIL_FORMAT)
+        
+        if "example.com" in str(value):
+            print("[UYARI] Test domaini (example.com) kullanılıyor.")
+            
+        self._email = str(value).strip()
+        print("[BAŞARILI] Email validasyonu tamamlandı.")

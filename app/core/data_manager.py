@@ -32,3 +32,14 @@ class DataManager:
         
         # Dosya yolu oluşturulamadıysa boş liste dön
         if file_path is None:
+            return []
+
+        # Dosyanın fiziksel olarak var olup olmadığını kontrol et
+        if not os.path.exists(file_path):
+            # Dosya yoksa, ilk oluşum için boş bir liste kaydetmeyi deneyebiliriz veya direkt boş döneriz.
+            print(f"[BİLGİ] '{filename}' dosyası bulunamadı. Yeni bir veritabanı gibi davranılacak.")
+            return []
+
+        try:
+            # Dosyayı okuma modunda ve UTF-8 kodlamasıyla aç
+            with open(file_path, 'r', encoding='utf-8') as file:

@@ -84,3 +84,31 @@ class ReservationConflictException(SKYSBaseException):
     pass
 
 # --- GÜVENLİK HATALARI ---
+
+class AuthError(SKYSBaseException):
+    """
+    Genel kimlik doğrulama hatası.
+    """
+    pass
+
+class InvalidCredentialsException(AuthError):
+    """
+    Kullanıcı adı veya şifre hatalı olduğunda fırlatılır.
+    """
+    pass
+
+class AccountLockedException(AuthError):
+    """
+    Çok fazla hatalı giriş denemesi sonucu hesap kilitlendiğinde fırlatılır.
+    """
+    pass
+
+class AccessDeniedException(AuthError):
+    """
+    Kullanıcının yetkisi olmayan bir alana (örn: Sadece Admin) erişmeye çalıştığında fırlatılır.
+    """
+    pass
+
+# --- SİSTEM HATALARI ---
+
+class FileOperationException(SKYSBaseException):

@@ -112,3 +112,41 @@ class MemberManager(BaseManager):
 
         try:
             new_member = Member(
+                member_id=new_id,
+                name=name,
+                surname=surname,
+                phone=phone,
+                email=email,
+                birth_year=birth_year,
+                weight=weight,
+                height=height,
+                membership_type=m_type
+            )
+            new_member._registration_date = reg_date
+
+            current_list = self.members
+            current_list.append(new_member)
+            self.members = current_list 
+
+            if self._save_members_to_file():
+                self.show_success_message(f"{MSG_SUCCESS_ADD} ID: {new_id}")
+
+        except ValueError as e:
+            self.show_error_message(f"Veri hatası: {e}")
+        except Exception as e:
+            self.show_error_message(f"Beklenmedik hata: {e}")
+
+    def remove_item(self, item_id):
+        # Üye silme - önce onay al
+        member = self._find_member_obj(item_id)
+        if member:
+            print(f"Silinecek Üye: {member.get_full_name()}")
+            confirm = input("Onaylıyor musunuz? (E/H): ")
+            if confirm.lower() == 'e':
+                self.members.remove(member)
+                self._save_members_to_file()
+                self.show_success_message(MSG_SUCCESS_DELETE)
+            else:
+                print("İşlem kullanıcı tarafından iptal edildi.")
+        else:
+            self.show_error_message("Bu ID ile bir üye bulunamadı.")
