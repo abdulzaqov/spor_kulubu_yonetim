@@ -49,3 +49,29 @@ class DataSeeder:
         self._facility_mgr = FacilityManager()
         self._finance_mgr = FinanceManager()
         self._generated_count = 0
+
+    # --- STATİC VE CLASS METOTLAR ---
+
+    @staticmethod
+    def generate_random_phone():
+        # Rastgele ve geçerli bir telefon numarası üretir
+        prefix = random.choice(["532", "533", "542", "543", "555", "505"])
+        number = random.randint(1000000, 9999999)
+        return f"{prefix}{number}"
+
+    @classmethod
+    def get_seeder_version(cls):
+        return "1.0.0"
+
+    # --- ENCAPSULATION ---
+
+    @property
+    def generated_count(self):
+        return self._generated_count
+
+    @generated_count.setter
+    def generated_count(self, value):
+        if value < 0:
+            print("Sayaç negatif olamaz.")
+        else:
+            self._generated_count = value

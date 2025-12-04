@@ -62,3 +62,35 @@ class AnalyticsManager(BaseManager):
 
     @classmethod
     def get_targets(cls):
+        """
+        İşletmenin genel hedeflerini (KPI - Key Performance Indicators) döndürür.
+
+        Bu hedefler, analiz raporlarında "Gerçekleşen vs Hedeflenen"
+        kıyaslaması yapmak için referans alınır.
+
+        Returns:
+            dict: Hedefleri içeren sözlük yapısı.
+                - revenue: Hedef ciro.
+                - growth: Hedef büyüme oranı.
+        """
+        return {
+            "revenue": cls._TARGET_MONTHLY_REVENUE,
+            "growth": cls._GROWTH_TARGET_PERCENT
+        }
+
+    # --- SOYUT METOTLAR (Interface Uygulaması) ---
+    # Bu sınıf bir veri saklama sınıfı olmadığı için (Data Store değil, Processor),
+    # CRUD operasyonlarına ihtiyaç duymaz. Ancak BaseManager'dan miras aldığı için
+    # bu metotları 'Override' etmek zorundadır.
+
+    def add_item(self, **kwargs):
+        """
+        Analiz modülünde veri ekleme işlemi yapılmaz.
+        Bu metot, soyut sınıf gerekliliğini karşılamak için boş bırakılmıştır.
+        """
+        pass
+
+    def remove_item(self, item_id):
+        """
+        Analiz modülünde veri silme işlemi yapılmaz.
+        Bu metot, soyut sınıf gerekliliğini karşılamak için boş bırakılmıştır.

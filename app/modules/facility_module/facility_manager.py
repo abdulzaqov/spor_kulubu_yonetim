@@ -55,3 +55,31 @@ class FacilityManager(BaseManager):
                 res_list.append(obj)
             except Exception as e:
                 print(f"[HATA] Envanter yükleme hatası: {e}")
+        return res_list
+
+    def _save_resources(self):
+        data = [r.to_dict() for r in self.resources]
+        if DataManager.save_data(self.DATA_FILE, data):
+            print("[TESİS] Veriler güncellendi.")
+        else:
+            print("[HATA] Kayıt başarısız!")
+
+    # --- SOYUT METOTLAR ---
+
+    def add_item(self, **kwargs):
+        r_type = kwargs.get("type") 
+        name = kwargs.get("name")
+        
+        if not name or len(name) < 2:
+            self.show_error_message("İsim çok kısa.")
+            return
+
+        new_id = BaseManager.generate_unique_id()
+
+        try:
+            if r_type == '1': 
+                sport = kwargs.get("sport")
+                price = kwargs.get("price")
+                if not sport or not price:
+                    raise ValueError("Saha için spor türü ve fiyat zorunlu.")
+                new_item = SportsCourt(new_id, name, sport, price)

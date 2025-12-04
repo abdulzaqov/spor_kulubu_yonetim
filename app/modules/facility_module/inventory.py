@@ -49,3 +49,29 @@ class Resource:
                     print("[ACİL] Teknik servis bilgilendirilmeli.")
                 elif value == "Bakımda":
                     print("[BİLGİ] Rezervasyonlara kapatıldı.")
+            self._status = value
+        print(f"[BAŞARILI] Yeni durum: {self._status}")
+
+    def to_dict(self):
+        return {
+            "id": self._id,
+            "name": self._name,
+            "status": self._status,
+            "type": self.__class__.__name__
+        }
+
+# Spor Sahası sınıfı (Resource'dan türetildi).
+class SportsCourt(Resource):
+    
+    DEFAULT_OPENING_HOUR = 9
+    DEFAULT_CLOSING_HOUR = 22
+
+    def __init__(self, r_id, name, sport_type, price_per_hour):
+        super().__init__(r_id, name)
+        self._sport_type = sport_type
+        
+        # Setter tetiklenir
+        self.price_per_hour = price_per_hour
+        self._reservations = []
+
+    @staticmethod

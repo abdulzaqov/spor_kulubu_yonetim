@@ -40,3 +40,24 @@ class DashboardManager:
         - 100 değeri -> 20 birimlik çubuğa dönüşür.
 
         Args:
+            value (float): Çizilecek değer.
+            max_val (float): Veri setindeki en büyük değer (Referans).
+            scale (int): Grafiğin toplam karakter genişliği.
+
+        Returns:
+            int: Çizilecek karakter sayısı.
+        """
+        if max_val == 0: return 0
+        return int((value / max_val) * scale)
+
+    @classmethod
+    def get_graph_chars(cls):
+        """
+        Grafik çiziminde kullanılan karakter setini döndürür.
+        
+        Returns:
+            tuple: (Dolu Karakter, Boş Karakter)
+        """
+        return cls.BAR_CHAR, cls.EMPTY_CHAR
+
+    # --- ENCAPSULATION ---

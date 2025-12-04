@@ -43,3 +43,25 @@ def get_user_manual():
     4. TESİS YÖNETİMİ
     -----------------
     Spor salonundaki sahaların ve ekipmanların durumunu yönetir.
+    - Rezervasyon: Bir üyeye belirli bir saat için saha ayırabilirsiniz.
+      Sistem çakışmaları (Double Booking) otomatik engeller.
+    - Bakım: Ekipmanların bakım zamanı geldiğinde sistem uyarı verir.
+
+    5. FİNANS YÖNETİMİ
+    ------------------
+    Gelir ve giderlerin takibini sağlar.
+    - Bilanço: Anlık olarak kar/zarar durumunu görebilirsiniz.
+    - İşlem Güvenliği: Girilen finansal kayıtlar silinebilir ancak
+      değiştirilemez (Log tutulur).
+
+    6. SİSTEM YÖNETİMİ
+    ------------------
+    - Yedekleme: Veritabanını 'backups' klasörüne zipler.
+    - Geri Yükleme: Eski bir yedeğe dönebilirsiniz.
+    - Loglar: Sistemde yapılan her işlem 'logs' klasöründe tutulur.
+
+    ================================================================
+    TEKNİK DESTEK: admin@skys.com | VERSYON: 2.0.0 Enterprise
+    ================================================================
+    """
+
