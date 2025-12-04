@@ -133,3 +133,37 @@ class Member:
             
         self._email = str(value).strip()
         print("[BAŞARILI] Email validasyonu tamamlandı.")
+
+    @property
+    def weight(self):
+        return self._weight
+
+    @weight.setter
+    def weight(self, value):
+        # Kilo validasyonu ve analizi
+        try:
+            val = float(value)
+            print(f"[SAĞLIK] Kilo girişi yapıldı: {val} kg")
+            
+            if val <= 0:
+                print("[HATA] Kilo 0 veya negatif olamaz.")
+                raise ValueError("Geçersiz kilo değeri.")
+            
+            if val > 300:
+                print(f"[HATA] {ERR_MEMBER_WEIGHT_RANGE}")
+                raise ValueError(ERR_MEMBER_WEIGHT_RANGE)
+            
+            # Eski değerle karşılaştır
+            if hasattr(self, '_weight') and self._weight:
+                diff = val - self._weight
+                if diff > 0:
+                    print(f"[ANALİZ] Üye {diff:.1f} kg almış.")
+                elif diff < 0:
+                    print(f"[ANALİZ] Üye {abs(diff):.1f} kg vermiş.")
+                else:
+                    print("[ANALİZ] Kilo değişimi yok.")
+            
+            self._weight = val
+            
+        except ValueError as e:
+            print(f"[EXCEPTION] Kilo veri tipi hatası: {e}")

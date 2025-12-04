@@ -112,3 +112,31 @@ class AccessDeniedException(AuthError):
 # --- SİSTEM HATALARI ---
 
 class FileOperationException(SKYSBaseException):
+    """
+    Dosya okuma/yazma işlemleri sırasında (Permission denied vb.) oluşan hatalar.
+    """
+    pass
+
+class BackupFailedException(SKYSBaseException):
+    """
+    Yedekleme işlemi başarısız olduğunda fırlatılır.
+    """
+    pass
+
+# --- VERİ DOĞRULAMA HATALARI ---
+
+class ValidationException(SKYSBaseException):
+    """
+    Genel veri doğrulama hatası.
+    Tüm validasyon hatalarının atasıdır.
+    """
+    def __init__(self, message="Veri doğrulama hatası.", field_name=None):
+        super().__init__(message)
+        self.field_name = field_name
+
+class InvalidDateFormatException(ValidationException):
+    """
+    Tarih formatı hatalı olduğunda fırlatılır.
+    """
+    def __init__(self, provided_date, expected_format="YYYY-MM-DD"):
+        message = f"Tarih formatı hatalı. Girilen: {provided_date}, Beklenen: {expected_format}"

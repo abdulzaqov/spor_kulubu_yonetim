@@ -43,3 +43,15 @@ class DataManager:
         try:
             # Dosyayı okuma modunda ve UTF-8 kodlamasıyla aç
             with open(file_path, 'r', encoding='utf-8') as file:
+                data = json.load(file)
+                
+                # Okunan verinin liste formatında olup olmadığını teyit et
+                if isinstance(data, list):
+                    return data
+                else:
+                    print(f"[UYARI] '{filename}' dosyasındaki veri formatı hatalı (Liste bekleniyordu).")
+                    return []
+                    
+        except json.JSONDecodeError:
+            # JSON formatı bozuksa
+            print(f"[HATA] '{filename}' dosyası okunamadı. JSON formatı bozuk olabilir.")

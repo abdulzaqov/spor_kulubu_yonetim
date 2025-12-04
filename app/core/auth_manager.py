@@ -111,3 +111,32 @@ class AuthManager:
             if user_record:
                 # Şifre kontrolü
                 input_hash = self.hash_password(password)
+                if input_hash == user_record["password_hash"]:
+                    if not user_record["is_active"]:
+                        print("[HATA] Bu hesap pasif durumdadır. Yöneticinize başvurun.")
+                        return False
+                        
+                    self._current_user = user_record
+                    self._update_last_login(user_record)
+                    
+                    print(f"\n[BAŞARILI] {MSG_SUCCESS_LOGIN} {username.upper()}!")
+                    system_logger.log_info(f"Başarılı giriş: {username}", "AUTH")
+                    return True
+                else:
+                    print(f"[HATA] {MSG_ERR_AUTH_FAILED}")
+            else:
+                print(f"[HATA] {MSG_ERR_AUTH_FAILED}")
+            
+            self._login_attempts += 1
+            remaining = self.MAX_LOGIN_ATTEMPTS - self._login_attempts
+            print(f"[UYARI] Kalan hakkınız: {remaining}")
+            system_logger.log_warning(f"Başarısız giriş denemesi: {username}", "AUTH")
+
+        print("\n[BLOKE] Çok fazla hatalı deneme yaptınız. Sistem kilitlendi.")
+        system_logger.log_error(f"Sistem girişi bloke edildi: {username}", "AUTH")
+        return False
+
+    def logout(self):
+        if self._current_user:
+            print(f"\n[AUTH] {MSG_SUCCESS_LOGOUT} Güle güle, {self._current_user['username']}!")
+            system_logger.log_info(f"Çıkış yapıldı: {self._current_user['username']}", "AUTH")

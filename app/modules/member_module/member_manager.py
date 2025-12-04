@@ -150,3 +150,41 @@ class MemberManager(BaseManager):
                 print("İşlem kullanıcı tarafından iptal edildi.")
         else:
             self.show_error_message("Bu ID ile bir üye bulunamadı.")
+
+    def update_item(self, item_id, **kwargs):
+        # Üye bilgilerini güncelle
+        member = self._find_member_obj(item_id)
+        if not member:
+            self.show_error_message(ERR_MEMBER_NOT_FOUND)
+            return
+
+        print(f"Güncelleme Öncesi: {member.get_full_name()}")
+        try:
+            if "name" in kwargs and kwargs["name"]: 
+                member.name = kwargs["name"]
+            
+            if "surname" in kwargs and kwargs["surname"]: 
+                member.surname = kwargs["surname"]
+            
+            if "phone" in kwargs and kwargs["phone"]: 
+                member.phone = kwargs["phone"]
+            
+            if "weight" in kwargs and kwargs["weight"]: 
+                member.weight = kwargs["weight"]
+            
+            if "height" in kwargs and kwargs["height"]: 
+                member.height = kwargs["height"]
+            
+            self._save_members_to_file()
+            self.show_success_message(MSG_SUCCESS_UPDATE)
+        except ValueError as e:
+            self.show_error_message(f"Güncelleme hatası: {e}")
+
+    def list_items(self):
+        # Tüm üyeleri listele
+        if not self.members:
+            print("\n[BİLGİ] Henüz kayıtlı üye yok.")
+            return
+
+        print(f"\n{'ID':<10} {'AD SOYAD':<25} {'ÜYELİK':<10} {'TELEFON':<15}")
+        print("-" * 65)
