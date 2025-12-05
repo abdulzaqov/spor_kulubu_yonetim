@@ -21,3 +21,25 @@ class FinanceManager(BaseManager):
     @staticmethod
     def format_currency(amount):
         return CURRENCY_FMT.format(amount)
+
+    @classmethod
+    def get_currency_code(cls):
+        return cls.CURRENCY
+
+    # --- ENCAPSULATION (Madde h) ---
+
+    @property
+    def transactions(self):
+        return self._transactions
+    
+    @transactions.setter
+    def transactions(self, value):
+        if isinstance(value, list):
+            self._transactions = value
+        else:
+            print("Hatalı veri tipi (Liste bekleniyor).")
+
+    def _load_transactions(self):
+        raw_data = DataManager.load_data(self.DATA_FILE)
+        t_list = []
+        for item in raw_data:

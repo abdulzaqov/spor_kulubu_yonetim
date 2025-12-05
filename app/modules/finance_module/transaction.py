@@ -15,3 +15,20 @@ class Transaction:
         self.category = category
         self.amount = amount
         self.description = description
+        
+        self._date = datetime.datetime.now().strftime(DATETIME_FMT)
+
+    @staticmethod
+    def validate_amount(val):
+        try:
+            return float(val) > 0
+        except ValueError:
+            return False
+
+    @classmethod
+    def get_valid_types(cls):
+        return cls.VALID_TYPES
+
+    @property
+    def t_id(self):
+        return self._t_id

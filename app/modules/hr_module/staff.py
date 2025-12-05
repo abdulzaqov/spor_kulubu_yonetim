@@ -21,3 +21,26 @@ class Staff(ABC):
 
     @staticmethod
     def validate_phone_number(phone):
+        if len(phone) < 10: return False
+        if not phone.isdigit(): return False
+        return True
+
+    @classmethod
+    def get_company_policy(cls):
+        return f"Bu şirkette asgari ücret {cls.MINIMUM_WAGE} TL'dir."
+
+    @property
+    def base_salary(self):
+        return self._base_salary
+
+    @base_salary.setter
+    def base_salary(self, value):
+        print(f"[İK] Maaş ataması yapılıyor: {value} TL")
+        try:
+            val = float(value)
+            if val < 0:
+                print(f"[HATA] {ERR_STAFF_SALARY_NEGATIVE}")
+                raise ValueError(ERR_STAFF_SALARY_NEGATIVE)
+            
+            if val < self.MINIMUM_WAGE:
+                print(f"[UYARI] {ERR_STAFF_SALARY_MIN}")

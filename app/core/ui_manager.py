@@ -17,3 +17,21 @@ class UIManager:
     OKGREEN = '\033[92m'
     WARNING = '\033[93m'
     FAIL = '\033[91m'
+    ENDC = '\033[0m'
+    BOLD = '\033[1m'
+    
+    # Çerçeve Karakterleri
+    BORDER_H = UI_BORDER_H
+    BORDER_V = UI_BORDER_V
+    CORNER_TL = UI_CORNER_TL
+    CORNER_TR = UI_CORNER_TR
+    CORNER_BL = UI_CORNER_BL
+    CORNER_BR = UI_CORNER_BR
+
+    def __init__(self):
+        # Encapsulation için gizli değişken
+        self._current_theme = "DARK"
+        self._refresh_rate = 0.1
+
+    # --- ENCAPSULATION (Madde h) ---
+    

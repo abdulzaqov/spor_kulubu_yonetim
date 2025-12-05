@@ -21,3 +21,26 @@ class HRManager(BaseManager):
             return float(salary) >= 17002
         except:
             return False
+
+    @classmethod
+    def get_max_staff_limit(cls):
+        return cls.MAX_STAFF_COUNT
+
+    # --- ENCAPSULATION (Madde h) ---
+    
+    @property
+    def staff_list(self):
+        return self._staff_list
+
+    @staff_list.setter
+    def staff_list(self, value):
+        if isinstance(value, list):
+            self._staff_list = value
+        else:
+            print("[HATA] Personel listesi geçersiz format.")
+
+    def _load_staff(self):
+        raw_data = DataManager.load_data(self.DATA_FILE)
+        loaded_list = []
+        for item in raw_data:
+            try:

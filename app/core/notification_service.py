@@ -23,3 +23,28 @@ class NotificationService:
         "PROMOTION": "Sayın {name}, özel kampanyamızdan yararlanın! {discount}% indirim fırsatı sizi bekliyor.",
         "BIRTHDAY": "Sayın {name}, doğum gününüz kutlu olsun! Size özel bir hediye hazırladık.",
         "MAINTENANCE": "Sayın {name}, tesisimiz {date} tarihinde bakım nedeniyle kapalı olacaktır.",
+        "ACHIEVEMENT": "Sayın {name}, {achievement} başarısını kazandınız! Tebrikler!"
+    }
+
+    def __init__(self):
+        self._sent_count = 0
+
+    # --- STATIC VE CLASS METOTLAR ---
+    @staticmethod
+    def validate_contact(contact, type):
+        if type == "EMAIL":
+            return "@" in contact
+        elif type == "SMS":
+            return contact.isdigit() and len(contact) >= 10
+        return False
+
+    @classmethod
+    def get_supported_channels(cls):
+        return [cls.TYPE_EMAIL, cls.TYPE_SMS]
+
+    # --- ENCAPSULATION ---
+    @property
+    def sent_count(self):
+        return self._sent_count
+
+    # --- İŞLEVSEL METOTLAR ---
