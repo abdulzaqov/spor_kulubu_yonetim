@@ -10,3 +10,14 @@ class Logger:
     
     LEVEL_INFO = "INFO"
     LEVEL_WARNING = "WARNING"
+    LEVEL_ERROR = "ERROR"
+    LEVEL_CRITICAL = "CRITICAL"
+
+    def __init__(self):
+        # Property üzerinden erişim
+        if not os.path.exists(self.log_dir):
+            try:
+                os.makedirs(self.log_dir)
+                print(f"[LOGGER] Log klasörü oluşturuldu: {self.log_dir}")
+            except OSError as e:
+                print(f"[LOGGER] Klasör oluşturma hatası: {e}")

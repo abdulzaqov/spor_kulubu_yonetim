@@ -6,3 +6,10 @@ import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.modules.member_module.member import Member
+from app.modules.hr_module.staff import Staff
+from app.modules.finance_module.transaction import Transaction
+from app.modules.facility_module.facility_manager import FacilityManager
+
+class TestValidations(unittest.TestCase):
+    """
+    Proje genelindeki statik validasyon metodlarını test eder.

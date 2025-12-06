@@ -15,3 +15,20 @@ class BaseManager(ABC):
     # --- ENCAPSULATION (Madde h) ---
     @property
     def report_dir(self):
+        return self._REPORT_DIR
+
+    @classmethod
+    def get_module_name(cls):
+        return cls.__name__
+
+    @classmethod
+    def get_version(cls):
+        return "1.0.0"
+
+    @staticmethod
+    def generate_unique_id():
+        unique_id = str(uuid.uuid4())
+        return unique_id[:8]
+
+    @staticmethod
+    def get_current_timestamp_str():

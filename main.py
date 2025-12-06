@@ -49,3 +49,54 @@ class MainApp:
         self._facility_manager = FacilityManager()
         self._finance_manager = FinanceManager()
         self._backup_service = BackupService()
+        self._notification_service = NotificationService()
+        self._dashboard_manager = DashboardManager()
+        
+        ui.print_success("Tüm modüller hazır ve operasyonel.")
+        time.sleep(1)
+
+    # --- ENCAPSULATION ---
+    
+    @property
+    def member_manager(self): return self._member_manager
+    @property
+    def hr_manager(self): return self._hr_manager
+    @property
+    def facility_manager(self): return self._facility_manager
+    @property
+    def finance_manager(self): return self._finance_manager
+
+    # --- STATİC VE CLASS METOTLAR ---
+
+    @staticmethod
+    def get_app_info():
+        return APP_NAME
+
+    @classmethod
+    def get_default_config(cls):
+        return cls.CONFIG
+
+    # --- MENÜLER ---
+
+    def print_main_menu(self):
+        user = self._auth_manager.current_user['username']
+        role = self._auth_manager.current_user['role']
+        
+        ui.print_header(MENU_MAIN_TITLE, f"Kullanıcı: {user} | Rol: {role}")
+        
+        ui.print_menu_item("1", "Üye İşlemleri (Kayıt, Rapor)")
+        ui.print_menu_item("2", "Personel İşlemleri (İK)")
+        ui.print_menu_item("3", "Tesis ve Rezervasyon")
+        ui.print_menu_item("4", "Finans ve Muhasebe")
+        ui.print_menu_item("5", "Sistem Yönetimi & Yedekleme")
+        ui.print_menu_item("6", "Hesap Ayarları (Şifre/Kullanıcı)")
+        ui.print_menu_item("7", "Yönetici Paneli (Dashboard & Grafikler)")
+        print("-" * 40)
+        ui.print_menu_item("0", "Güvenli Çıkış")
+        print()
+
+    def handle_member_operations(self):
+        # Üye işlemleri menüsü
+        while True:
+            ui.print_header(MENU_MEMBER_TITLE)
+            ui.print_menu_item("1", "Yeni Üye Ekle")

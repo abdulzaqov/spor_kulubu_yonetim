@@ -16,3 +16,20 @@ class TestAdvancedFeatures(unittest.TestCase):
     """
     Projenin ileri seviye özelliklerini (Güvenlik, Yedekleme, Bildirim, Analiz)
     test eden kapsamlı test sınıfı.
+    """
+
+    # --- STATIC VE CLASS METOTLAR ---
+    @staticmethod
+    def get_test_suite_name():
+        return "Advanced System Tests"
+
+    @classmethod
+    def setUpClass(cls):
+        """Test ortamını hazırlar."""
+        print("\n[TEST] İleri Seviye Testler Başlıyor...")
+        # Test için geçici klasörler
+        if not os.path.exists("test_backups"):
+            os.makedirs("test_backups")
+
+    # --- GÜVENLİK (AUTH) TESTLERİ ---
+

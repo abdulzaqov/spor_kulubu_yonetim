@@ -17,3 +17,21 @@ class BackupService:
     def __init__(self):
         self._initialize_backup_dir()
 
+    # --- STATIC VE CLASS METOTLAR ---
+
+    @staticmethod
+    def get_timestamp():
+        return datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+
+    @classmethod
+    def get_backup_limit(cls):
+        return cls._MAX_BACKUPS
+
+    # --- ENCAPSULATION ---
+
+    @property
+    def backup_dir(self):
+        return self._BACKUP_DIR
+
+    @property
+    def data_dir(self):

@@ -51,3 +51,56 @@ class StringValidator:
         
         # Başta ve sonda boşlukları temizle
         cleaned = text.strip()
+        
+        # Çoklu boşlukları tek boşluğa indir
+        cleaned = re.sub(r'\s+', ' ', cleaned)
+        
+        # Maksimum uzunluk kontrolü
+        if len(cleaned) > max_length:
+            cleaned = cleaned[:max_length]
+        
+        return cleaned
+    
+    @staticmethod
+    def extract_numbers(text: str) -> List[int]:
+        """
+        Metinden sadece sayıları çıkarır.
+        
+        Args:
+            text: İşlenecek metin.
+            
+        Returns:
+            List[int]: Bulunan sayıların listesi.
+        """
+        numbers = re.findall(r'\d+', text)
+        return [int(n) for n in numbers]
+
+
+class DateHelper:
+    """
+    Tarih işlemleri için yardımcı metotlar.
+    """
+    
+    @staticmethod
+    def parse_date(date_string: str, format_string: str = DATE_FMT) -> Optional[datetime.datetime]:
+        """
+        String tarihi datetime nesnesine çevirir.
+        
+        Args:
+            date_string: Tarih string'i.
+            format_string: Tarih formatı.
+            
+        Returns:
+            datetime.datetime veya None: Başarılıysa datetime, değilse None.
+        """
+        try:
+            return datetime.datetime.strptime(date_string, format_string)
+        except (ValueError, TypeError):
+            return None
+    
+    @staticmethod
+    def format_date(date_obj: datetime.datetime, format_string: str = DATE_FMT) -> str:
+        """
+        datetime nesnesini string'e çevirir.
+        
+        Args:
