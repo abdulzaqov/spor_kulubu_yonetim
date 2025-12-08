@@ -83,3 +83,31 @@ class FacilityManager(BaseManager):
                 if not sport or not price:
                     raise ValueError("Saha için spor türü ve fiyat zorunlu.")
                 new_item = SportsCourt(new_id, name, sport, price)
+                
+            elif r_type == '2': 
+                date = datetime.datetime.now().strftime("%Y-%m-%d")
+                new_item = Equipment(new_id, name, date)
+            else:
+                self.show_error_message("Geçersiz tip.")
+                return
+
+            self.resources.append(new_item)
+            self._save_resources()
+            self.show_success_message(f"{MSG_SUCCESS_ADD} {name} (ID: {new_id})")
+
+        except ValueError as e:
+            self.show_error_message(str(e))
+
+    def remove_item(self, item_id):
+        found = None
+        for r in self.resources:
+            if r.resource_id == item_id:
+                found = r
+                break
+        
+        if found:
+            self.resources.remove(found)
+            self._save_resources()
+            self.show_success_message(f"{MSG_SUCCESS_DELETE} {found.name}")
+        else:
+            self.show_error_message(MSG_ERR_NOT_FOUND)

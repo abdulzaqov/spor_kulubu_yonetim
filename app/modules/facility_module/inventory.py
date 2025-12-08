@@ -75,3 +75,28 @@ class SportsCourt(Resource):
         self._reservations = []
 
     @staticmethod
+    def is_hour_valid(hour):
+        try:
+            h = int(hour)
+            return 9 <= h <= 22
+        except ValueError:
+            return False
+
+    @classmethod
+    def get_working_hours(cls):
+        return f"{cls.DEFAULT_OPENING_HOUR}:00 - {cls.DEFAULT_CLOSING_HOUR}:00"
+
+    @property
+    def sport_type(self):
+        return self._sport_type
+
+    @property
+    def price_per_hour(self):
+        return self._price_per_hour
+
+    @price_per_hour.setter
+    def price_per_hour(self, value):
+        print(f"[FİYAT] Saha saatlik ücreti güncelleniyor: {value}")
+        try:
+            val = float(value)
+            if val < 0:

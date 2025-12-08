@@ -94,3 +94,34 @@ class AnalyticsManager(BaseManager):
         """
         Analiz modülünde veri silme işlemi yapılmaz.
         Bu metot, soyut sınıf gerekliliğini karşılamak için boş bırakılmıştır.
+        """
+        pass
+
+    def update_item(self, item_id, **kwargs):
+        """
+        Analiz modülünde veri güncelleme işlemi yapılmaz.
+        Bu metot, soyut sınıf gerekliliğini karşılamak için boş bırakılmıştır.
+        """
+        pass
+    
+    def list_items(self):
+        """
+        Sistemin genel özet analiz tablosunu konsola basar.
+        
+        Bu metot, 'get_general_stats' metodunu çağırarak verileri toplar
+        ve kullanıcı dostu bir formatta listeler.
+        """
+        stats = self.get_general_stats()
+        print("\n=== GENEL ANALİZ ÖZETİ ===")
+        for key, val in stats.items():
+            print(f"{key:<25}: {val}")
+        print("==========================\n")
+
+    # --- İŞLEVSEL ANALİZ METOTLARI ---
+
+    def get_general_stats(self):
+        """
+        Sistemin anlık durumuna dair genel sayısal istatistikleri toplar.
+
+        Bu metot şu verileri hesaplar:
+        1. Toplam kayıtlı üye sayısı.

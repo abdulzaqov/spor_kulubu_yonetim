@@ -65,3 +65,25 @@ def get_user_manual():
     ================================================================
     """
 
+def get_developer_notes():
+    return """
+    GELİŞTİRİCİ NOTLARI
+    -------------------
+    Bu proje Python kullanılarak, Nesne Yönelimli Programlama (OOP)
+    prensiplerine sıkı sıkıya bağlı kalınarak geliştirilmiştir.
+
+    Kullanılan Teknolojiler ve Prensipler:
+    1. Inheritance (Kalıtım): BaseManager, Staff, Resource sınıfları.
+    2. Encapsulation (Kapsülleme): Tüm değişkenler private/protected.
+    3. Polymorphism (Çok Biçimlilik): Maaş hesaplama metodları.
+    4. Abstraction (Soyutlama): Abstract Base Classes (ABC).
+    5. Singleton Pattern: Logger ve UIManager sınıfları.
+    6. Factory Pattern: Nesne oluşturma süreçleri.
+
+    Dosya Yapısı:
+    /app
+      /core      -> Çekirdek modüller (Auth, UI, Log, Backup)
+      /modules   -> İş modülleri (Member, HR, Finance, Facility)
+    /data        -> JSON veritabanı dosyaları
+    /logs        -> Sistem logları
+    

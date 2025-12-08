@@ -61,3 +61,24 @@ class DashboardManager:
         return cls.BAR_CHAR, cls.EMPTY_CHAR
 
     # --- ENCAPSULATION ---
+    
+    @property
+    def analytics(self):
+        """AnalyticsManager nesnesine erişim sağlayan property."""
+        return self._analytics
+
+    # --- GRAFİK ÇİZİM METOTLARI ---
+
+    def draw_bar_chart(self, title, data_dict, color="BLUE"):
+        """
+        Verilen sözlük (Dictionary) verisini konsolda yatay bar grafiği olarak çizer.
+
+        Bu metot, veri görselleştirme tekniklerini kullanarak kullanıcıların
+        verileri sayısal olarak değil, oransal olarak algılamasını kolaylaştırır.
+        
+        İşleyiş:
+        1. Veri setindeki maksimum değer bulunur.
+        2. Etiketlerin (Labels) hizalanması için maksimum uzunluk hesaplanır.
+        3. Her bir veri kalemi için 'normalize_value' metodu ile çubuk uzunluğu belirlenir.
+        4. Renk kodları ve ASCII karakterleri birleştirilerek satır satır çizim yapılır.
+        5. Görsellik için her satır arasına milisaniyelik gecikme (animasyon) eklenir.

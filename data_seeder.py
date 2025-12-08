@@ -75,3 +75,28 @@ class DataSeeder:
             print("Sayaç negatif olamaz.")
         else:
             self._generated_count = value
+
+    # --- SEEDING METOTLARI ---
+
+    def seed_members(self, count=50):
+        print(f"\n[SEEDER] {count} adet üye profili oluşturuluyor...")
+        success = 0
+        for i in range(count):
+            name = random.choice(self.NAMES)
+            surname = random.choice(self.SURNAMES)
+            phone = self.generate_random_phone()
+            email = f"{name.lower()}.{surname.lower()}{random.randint(1,999)}@testmail.com"
+            byear = str(random.randint(1970, 2005))
+            weight = str(random.randint(50, 110))
+            height = str(random.randint(160, 200))
+            mtype = random.choice(self.MEMBERSHIPS)
+            
+            try:
+                # Yönetici sınıfını kullanarak ekle
+                self._member_mgr.add_item(
+                    name=name, surname=surname, phone=phone, email=email,
+                    birth_year=byear, weight=weight, height=height, membership_type=mtype
+                )
+                success += 1
+                self.generated_count += 1
+            except Exception as e:
