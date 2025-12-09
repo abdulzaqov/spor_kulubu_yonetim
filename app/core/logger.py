@@ -21,3 +21,14 @@ class Logger:
                 print(f"[LOGGER] Log klasörü oluşturuldu: {self.log_dir}")
             except OSError as e:
                 print(f"[LOGGER] Klasör oluşturma hatası: {e}")
+
+    # --- ENCAPSULATION (Madde h) ---
+    @property
+    def log_dir(self):
+        return self._LOG_DIR
+
+    @log_dir.setter
+    def log_dir(self, value):
+        # Log klasörü çalışma anında değiştirilemez kuralı
+        print("[LOGGER] Uyarı: Log dizini değiştirilemez.")
+

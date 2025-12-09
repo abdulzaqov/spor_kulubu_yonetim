@@ -14,3 +14,11 @@ class TestIntegration(unittest.TestCase):
     """
 
     def setUp(self):
+        """Her testten önce çalışır."""
+        # Test dosyalarını ayarla
+        self.test_member_file = "test_members_int.json"
+        self.test_finance_file = "test_finance_int.json"
+        
+        MemberManager.DATA_FILE = self.test_member_file
+        FinanceManager.DATA_FILE = self.test_finance_file
+        

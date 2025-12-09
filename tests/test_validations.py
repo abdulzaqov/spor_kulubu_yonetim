@@ -13,3 +13,10 @@ from app.modules.facility_module.facility_manager import FacilityManager
 class TestValidations(unittest.TestCase):
     """
     Proje genelindeki statik validasyon metodlarını test eder.
+    Bu testler, veri bütünlüğünü sağlamak için kritiktir.
+    """
+
+    def test_email_validation(self):
+        """Member sınıfındaki email doğrulama testleri."""
+        # Geçerli senaryolar
+        self.assertTrue(Member.validate_email_format("test@example.com"))

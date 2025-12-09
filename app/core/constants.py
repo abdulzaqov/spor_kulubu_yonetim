@@ -31,3 +31,20 @@ MENU_FINANCE_TITLE = "FİNANS VE MUHASEBE"
 MENU_SYSTEM_TITLE = "SİSTEM YÖNETİMİ"
 MENU_AUTH_TITLE = "GÜVENLİ GİRİŞ EKRANI"
 
+# --- KULLANICI MESAJLARI (BAŞARILI) ---
+MSG_SUCCESS_ADD = "Kayıt başarıyla eklendi."
+MSG_SUCCESS_UPDATE = "Güncelleme işlemi başarılı."
+MSG_SUCCESS_DELETE = "Kayıt sistemden silindi."
+MSG_SUCCESS_LOGIN = "Sisteme hoşgeldiniz."
+MSG_SUCCESS_LOGOUT = "Oturum güvenli bir şekilde kapatıldı."
+MSG_SUCCESS_BACKUP = "Sistem yedeği başarıyla alındı."
+MSG_SUCCESS_RESTORE = "Sistem yedeği geri yüklendi."
+
+# --- KULLANICI MESAJLARI (HATA) ---
+MSG_ERR_NOT_FOUND = "Aradığınız kayıt bulunamadı."
+MSG_ERR_INVALID_INPUT = "Hatalı veya eksik veri girişi yaptınız."
+MSG_ERR_AUTH_FAILED = "Kullanıcı adı veya şifre hatalı."
+MSG_ERR_PERMISSION = "Bu işlem için yetkiniz bulunmamaktadır."
+MSG_ERR_FILE_READ = "Veri dosyası okunamadı veya bozuk."
+MSG_ERR_FILE_WRITE = "Veriler diske yazılamadı."
+MSG_ERR_CONFLICT = "Çakışma tespit edildi (Örn: Dolu rezervasyon)."

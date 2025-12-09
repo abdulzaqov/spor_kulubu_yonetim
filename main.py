@@ -100,3 +100,54 @@ class MainApp:
         while True:
             ui.print_header(MENU_MEMBER_TITLE)
             ui.print_menu_item("1", "Yeni Üye Ekle")
+            ui.print_menu_item("2", "Üyeleri Listele (Tablo)")
+            ui.print_menu_item("3", "Üye Sil")
+            ui.print_menu_item("4", "Üye Güncelle")
+            ui.print_menu_item("5", "Sağlık Raporu")
+            ui.print_menu_item("6", "Antrenman Programı")
+            ui.print_menu_item("7", "HTML Raporu İndir")
+            ui.print_menu_item("9", "Geri Dön")
+            
+            choice = ui.input_box("Seçiminiz")
+
+            if choice == '1':
+                print("\n[YENİ ÜYE KAYDI]")
+                try:
+                    name = ui.input_box("Ad")
+                    surname = ui.input_box("Soyad")
+                    phone = ui.input_box("Telefon")
+                    email = ui.input_box("E-posta")
+                    byear = ui.input_box("Doğum Yılı")
+                    weight = ui.input_box("Kilo (kg)")
+                    height = ui.input_box("Boy (cm)")
+                    mtype = ui.input_box("Üyelik Tipi")
+
+                    self.member_manager.add_item(
+                        name=name, surname=surname, phone=phone, email=email,
+                        birth_year=byear, weight=weight, height=height, membership_type=mtype
+                    )
+                except Exception as e:
+                    ui.print_error(f"{e}")
+
+            elif choice == '2':
+                # Tablo Görünümü
+                members = self.member_manager.members
+                headers = ["ID", "Ad Soyad", "Tip", "Telefon", "Kilo"]
+                rows = [[m.member_id, m.get_full_name(), m.membership_type, m.phone, m.weight] for m in members]
+                ui.print_table(headers, rows)
+                input("\nDevam etmek için Enter'a basın...")
+            
+            elif choice == '3':
+                m_id = ui.input_box("Silinecek ID")
+                self.member_manager.remove_item(m_id)
+
+            elif choice == '4':
+                m_id = ui.input_box("Güncellenecek ID")
+                print("Boş bırakılan alanlar değişmez.")
+                name = input("Yeni Ad: ")
+                surname = input("Yeni Soyad: ")
+                phone = input("Yeni Telefon: ")
+                weight = input("Yeni Kilo: ")
+                
+                update_data = {}
+                if name: update_data["name"] = name

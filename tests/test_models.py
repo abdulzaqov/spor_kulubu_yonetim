@@ -11,3 +11,10 @@ class TestModels(unittest.TestCase):
     Veri modellerinin (Classes) doğru çalışıp çalışmadığını test eder.
     Encapsulation ve Property kurallarını denetler.
     """
+
+    def test_member_creation(self):
+        """Üye nesnesi oluşturma ve property testleri."""
+        m = Member("1", "Ali", "Veli", "5551234567", "ali@mail.com", "1990", 80, 180, "Gold")
+        
+        # İsimlerin formatlanması kontrolü
+        self.assertEqual(m.name, "Ali") # Capitalize

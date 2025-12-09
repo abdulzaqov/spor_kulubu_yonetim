@@ -32,3 +32,20 @@ class BaseManager(ABC):
 
     @staticmethod
     def get_current_timestamp_str():
+        now = datetime.now()
+        return now.strftime(DATETIME_FMT)
+
+    @staticmethod
+    def validate_string_input(text, min_length=2):
+        if not isinstance(text, str):
+            return False
+        if len(text.strip()) < min_length:
+            return False
+        return True
+
+    @abstractmethod
+    def add_item(self, **kwargs): pass
+
+    @abstractmethod
+    def remove_item(self, item_id): pass
+

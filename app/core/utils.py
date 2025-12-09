@@ -104,3 +104,55 @@ class DateHelper:
         datetime nesnesini string'e çevirir.
         
         Args:
+            date_obj: Formatlanacak datetime nesnesi.
+            format_string: İstenen format.
+            
+        Returns:
+            str: Formatlanmış tarih string'i.
+        """
+        try:
+            return date_obj.strftime(format_string)
+        except (AttributeError, ValueError):
+            return ""
+    
+    @staticmethod
+    def calculate_age(birth_year: int) -> int:
+        """
+        Doğum yılından yaş hesaplar.
+        
+        Args:
+            birth_year: Doğum yılı.
+            
+        Returns:
+            int: Hesaplanan yaş.
+        """
+        current_year = datetime.datetime.now().year
+        age = current_year - birth_year
+        return max(0, age)  # Negatif yaş olamaz
+    
+    @staticmethod
+    def is_weekend(date_obj: datetime.datetime) -> bool:
+        """
+        Tarihin hafta sonu olup olmadığını kontrol eder.
+        
+        Args:
+            date_obj: Kontrol edilecek tarih.
+            
+        Returns:
+            bool: Hafta sonuysa True, değilse False.
+        """
+        return date_obj.weekday() >= 5  # 5=Cumartesi, 6=Pazar
+    
+    @staticmethod
+    def days_between(start_date: datetime.datetime, end_date: datetime.datetime) -> int:
+        """
+        İki tarih arasındaki gün sayısını hesaplar.
+        
+        Args:
+            start_date: Başlangıç tarihi.
+            end_date: Bitiş tarihi.
+            
+        Returns:
+            int: Gün farkı (mutlak değer).
+        """
+        try:

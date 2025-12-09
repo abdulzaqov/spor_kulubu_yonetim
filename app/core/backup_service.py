@@ -35,3 +35,21 @@ class BackupService:
 
     @property
     def data_dir(self):
+        return self._DATA_DIR
+
+    # --- İŞLEVSEL METOTLAR ---
+
+    def _initialize_backup_dir(self):
+        """Yedekleme klasörünü hazırlar."""
+        if not os.path.exists(self.backup_dir):
+            try:
+                os.makedirs(self.backup_dir)
+                system_logger.log_info(f"Backup klasörü oluşturuldu: {self.backup_dir}", "BACKUP")
+            except Exception as e:
+                system_logger.log_error(f"Backup klasör hatası: {e}", "BACKUP")
+
+    def create_backup(self):
+        """Mevcut verileri yedekler."""
+        print("\n[BACKUP] Yedekleme işlemi başlatılıyor...")
+        
+        # Data klasörü var mı kontrol et

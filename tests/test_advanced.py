@@ -33,3 +33,21 @@ class TestAdvancedFeatures(unittest.TestCase):
 
     # --- GÜVENLİK (AUTH) TESTLERİ ---
 
+    def test_password_hashing(self):
+        """Şifrelerin doğru şekilde hashlenip hashlenmediğini kontrol eder."""
+        am = AuthManager()
+        password = "secret_password"
+        
+        # Hashleme işlemi
+        hashed = am.hash_password(password)
+        
+        # 1. Boş olmamalı
+        self.assertTrue(hashed)
+        # 2. Orijinal şifreye eşit olmamalı (Güvenlik)
+        self.assertNotEqual(hashed, password)
+        # 3. SHA-256 uzunluğu (64 karakter) olmalı
+        self.assertEqual(len(hashed), 64)
+        # 4. Aynı şifre her zaman aynı hashi üretmeli (Deterministik)
+        self.assertEqual(hashed, am.hash_password(password))
+
+    def test_login_logic(self):
