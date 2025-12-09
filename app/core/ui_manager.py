@@ -35,3 +35,22 @@ class UIManager:
 
     # --- ENCAPSULATION (Madde h) ---
     
+    @property
+    def current_theme(self):
+        return self._current_theme
+
+    @current_theme.setter
+    def current_theme(self, value):
+        if value in ["DARK", "LIGHT"]:
+            self._current_theme = value
+        else:
+            print("Geçersiz tema.")
+
+    @property
+    def refresh_rate(self):
+        return self._refresh_rate
+    
+    @refresh_rate.setter
+    def refresh_rate(self, value):
+        if 0.01 <= float(value) <= 1.0:
+            self._refresh_rate = float(value)

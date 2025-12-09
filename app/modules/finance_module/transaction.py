@@ -32,3 +32,19 @@ class Transaction:
     @property
     def t_id(self):
         return self._t_id
+
+    @property
+    def t_type(self):
+        return self._t_type
+
+    @t_type.setter
+    def t_type(self, value):
+        print(f"[FİNANS] İşlem tipi belirleniyor: {value}")
+        upper_val = str(value).upper()
+        if upper_val in self.VALID_TYPES:
+            self._t_type = upper_val
+            print(f"[BAŞARILI] Tip onaylandı: {self._t_type}")
+        else:
+            print("[HATA] Bilinmeyen işlem tipi.")
+            raise ValueError("Geçersiz işlem türü! (GELİR veya GİDER olmalı)")
+

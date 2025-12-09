@@ -44,3 +44,26 @@ class HRManager(BaseManager):
         loaded_list = []
         for item in raw_data:
             try:
+                obj = create_staff_from_dict(item)
+                loaded_list.append(obj)
+            except Exception as e:
+                print(f"[İK HATA] Personel yükleme hatası: {e}")
+        return loaded_list
+
+    def _save_staff(self):
+        # Property üzerinden erişim
+        data = [s.to_dict() for s in self.staff_list]
+        DataManager.save_data(self.DATA_FILE, data)
+
+    # --- SOYUT METOTLAR ---
+
+    def add_item(self, **kwargs):
+        """
+        Sisteme yeni bir personel kaydı ekler (İşe Alım Süreci).
+
+        Bu metot, insan kaynakları prosedürlerine uygun olarak yeni bir personel
+        kartı oluşturur. İşlem sırasında şu adımlar izlenir:
+        1. Mevcut personel kotasının dolu olup olmadığı kontrol edilir.
+        2. Gelen ad, soyad ve maaş bilgilerinin doğruluğu (Validasyon) denetlenir.
+        3. Maaşın yasal asgari ücretin altında olup olmadığına bakılır.
+        4. Personel tipine göre (Antrenör veya Ofis) uygun nesne factory ile üretilir.

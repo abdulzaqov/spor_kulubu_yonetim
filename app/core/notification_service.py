@@ -48,3 +48,28 @@ class NotificationService:
         return self._sent_count
 
     # --- İŞLEVSEL METOTLAR ---
+
+    def send_notification(self, user_name, contact_info, template_key, **kwargs):
+        """Genel bildirim gönderme metodu."""
+        print(f"\n[BİLDİRİM] Gönderim hazırlanıyor: {user_name}...")
+        
+        # Şablon kontrolü
+        if template_key not in self.TEMPLATES:
+            print("[HATA] Geçersiz şablon kodu.")
+            return False
+
+        # Mesajı oluştur
+        raw_msg = self.TEMPLATES[template_key]
+        try:
+            # kwargs içindeki verilerle şablonu doldur (örn: name="Ali")
+            message = raw_msg.format(name=user_name, **kwargs)
+        except KeyError as e:
+            print(f"[HATA] Şablon verisi eksik: {e}")
+            return False
+
+        # Kanal belirle (Email mi SMS mi?)
+        channel = self.TYPE_EMAIL if "@" in contact_info else self.TYPE_SMS
+
+        # Validasyon
+        if not self.validate_contact(contact_info, channel):
+            print(f"[HATA] İletişim bilgisi geçersiz: {contact_info}")

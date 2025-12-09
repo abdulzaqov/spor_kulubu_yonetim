@@ -44,3 +44,26 @@ class Staff(ABC):
             
             if val < self.MINIMUM_WAGE:
                 print(f"[UYARI] {ERR_STAFF_SALARY_MIN}")
+                print("[SİSTEM] Yasal uyarı: Maaş bordrosu düzeltilmeli.")
+            
+            self._base_salary = val
+            print(f"[BAŞARILI] Personel maaşı onaylandı: {self._base_salary:.2f} TL")
+        except ValueError:
+            print("[HATA] Maaş formatı sayısal değil.")
+            raise ValueError("Maaş sayısal olmalıdır.")
+
+    @property
+    def full_name(self):
+        return f"{self._name} {self._surname}".upper()
+
+    @property
+    def staff_id(self):
+        return self._staff_id
+    
+    @property
+    def role(self):
+        return self._role
+
+    @abstractmethod
+    def calculate_total_salary(self):
+        pass

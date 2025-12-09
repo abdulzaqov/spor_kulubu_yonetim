@@ -43,3 +43,26 @@ class FinanceManager(BaseManager):
         raw_data = DataManager.load_data(self.DATA_FILE)
         t_list = []
         for item in raw_data:
+            try:
+                t_list.append(Transaction.from_dict(item))
+            except Exception as e:
+                print(f"[FİNANS] Hatalı kayıt atlandı: {e}")
+        return t_list
+
+    def _save_transactions(self):
+        data = [t.to_dict() for t in self.transactions]
+        DataManager.save_data(self.DATA_FILE, data)
+
+    # --- SOYUT METOTLAR ---
+
+    def add_item(self, **kwargs):
+        """
+        Sisteme yeni bir finansal işlem (Gelir veya Gider) kaydeder.
+
+        Muhasebe kayıtlarının tutarlılığı için bu metot, Transaction sınıfını kullanarak
+        işlem tipini ve tutarı doğrular. Negatif tutar girişleri engellenir.
+        Her işlem, benzersiz bir ID ve o anın zaman damgası (Timestamp) ile kayıt altına alınır.
+
+        Args:
+            **kwargs: İşlem detayları.
+                - type (str): 'GELİR' veya 'GİDER'.
