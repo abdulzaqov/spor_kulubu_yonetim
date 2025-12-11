@@ -67,3 +67,25 @@ class HRManager(BaseManager):
         2. Gelen ad, soyad ve maaş bilgilerinin doğruluğu (Validasyon) denetlenir.
         3. Maaşın yasal asgari ücretin altında olup olmadığına bakılır.
         4. Personel tipine göre (Antrenör veya Ofis) uygun nesne factory ile üretilir.
+        5. Veri kalıcı olarak JSON dosyasına işlenir.
+
+        Args:
+            **kwargs: Personel bilgilerini içeren parametreler.
+                - name (str): Personelin adı.
+                - surname (str): Personelin soyadı.
+                - phone (str): İletişim numarası.
+                - salary (str/float): Brüt taban maaş.
+                - type (str): Personel tipi ('1' Antrenör, '2' Ofis).
+
+        Raises:
+            ValueError: Maaş negatifse veya isim bilgileri eksikse.
+            Exception: Dosya yazma hatası oluşursa.
+        """
+        
+        print("\n--- İŞE ALIM SÜRECİ ---")
+        
+        if len(self.staff_list) >= self.get_max_staff_limit():
+            self.show_error_message("Maksimum personel kapasitesine ulaşıldı.")
+            return
+
+        name = kwargs.get("name")

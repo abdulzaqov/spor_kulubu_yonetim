@@ -48,3 +48,20 @@ class Transaction:
             print("[HATA] Bilinmeyen işlem tipi.")
             raise ValueError("Geçersiz işlem türü! (GELİR veya GİDER olmalı)")
 
+    @property
+    def category(self):
+        return self._category
+
+    @category.setter
+    def category(self, value):
+        print(f"[KATEGORİ] Kategori kontrolü: {value}")
+        val = str(value)
+        if len(val) < 3:
+            print(f"[HATA] {ERR_FINANCE_CATEGORY}")
+            raise ValueError(ERR_FINANCE_CATEGORY)
+        self._category = val.upper()
+        print("[BAŞARILI] Kategori atandı.")
+
+    @property
+    def amount(self):
+        return self._amount

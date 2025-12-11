@@ -73,3 +73,28 @@ class NotificationService:
         # Validasyon
         if not self.validate_contact(contact_info, channel):
             print(f"[HATA] İletişim bilgisi geçersiz: {contact_info}")
+            return False
+
+        # Simülasyon
+        self._simulate_sending(channel, contact_info, message)
+        
+        return True
+
+    def _simulate_sending(self, channel, contact, message):
+        """Ağ gecikmesi ve gönderim simülasyonu."""
+        # print(f"  > Kanal: {channel}")
+        # print(f"  > Hedef: {contact}")
+        # print(f"  > İçerik: {message}")
+        
+        # Yapay gecikme (Gerçekçilik için)
+        time.sleep(0.1)
+        
+        print(f"  [✓] {channel} gönderildi -> {contact}")
+        
+        # Logla
+        system_logger.log_info(f"{channel} Gönderildi: {contact} | Konu: {message[:30]}...", "NOTIFY")
+        
+        self._sent_count += 1
+
+    def send_bulk_announcement(self, member_list, message_text):
+        """Toplu duyuru gönderimi."""

@@ -54,3 +54,21 @@ class UIManager:
     def refresh_rate(self, value):
         if 0.01 <= float(value) <= 1.0:
             self._refresh_rate = float(value)
+
+    # --- STATIC VE CLASS METOTLAR ---
+
+    @staticmethod
+    def clear_screen():
+        os.system('cls' if os.name == 'nt' else 'clear')
+
+    @classmethod
+    def get_theme_colors(cls):
+        return ["BLUE", "GREEN", "RED", "YELLOW"]
+
+    # --- UI BİLEŞENLERİ ---
+
+    def print_header(self, title, subtitle=""):
+        self.clear_screen()
+        width = 60
+        print(f"{self.OKCYAN}{self.CORNER_TL}" + self.BORDER_H * width + f"{self.CORNER_TR}")
+        print(f"{self.BORDER_V}{' ' * width}{self.BORDER_V}")

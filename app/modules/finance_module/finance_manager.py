@@ -66,3 +66,25 @@ class FinanceManager(BaseManager):
         Args:
             **kwargs: İşlem detayları.
                 - type (str): 'GELİR' veya 'GİDER'.
+                - category (str): İşlemin kategorisi (Örn: Aidat, Fatura, Maaş).
+                - amount (str/float): İşlem tutarı.
+                - description (str): İşlemle ilgili kısa açıklama.
+
+        Note:
+            Bu metot çalıştırıldığında 'finance.json' dosyası güncellenir ve
+            işlem geri alınamaz (ancak 'remove_item' ile silinebilir).
+        """
+        
+        print("\n--- FİNANSAL İŞLEM KAYDI ---")
+        t_type = kwargs.get("type")
+        cat = kwargs.get("category")
+        amount = kwargs.get("amount")
+        desc = kwargs.get("description")
+
+        if not cat or not amount:
+            self.show_error_message("Kategori ve Tutar alanları zorunludur.")
+            return
+
+        new_id = BaseManager.generate_unique_id()
+
+        try:

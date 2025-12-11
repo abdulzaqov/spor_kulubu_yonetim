@@ -67,3 +67,25 @@ class Staff(ABC):
     @abstractmethod
     def calculate_total_salary(self):
         pass
+
+    def to_dict(self):
+        return {
+            "id": self._staff_id,
+            "name": self._name,
+            "surname": self._surname,
+            "phone": self._phone,
+            "role": self._role,
+            "base_salary": self._base_salary,
+            "hiring_date": self._hiring_date,
+            "type": self.__class__.__name__
+        }
+
+# Sporcuları eğiten ve özel ders veren antrenör sınıfı.
+class Trainer(Staff):
+    
+    LESSON_BONUS_MULTIPLIER = 1.0
+
+    def __init__(self, staff_id, name, surname, phone, base_salary, private_lesson_count=0):
+        super().__init__(staff_id, name, surname, phone, ROLE_TRAINER, base_salary)
+        self.private_lesson_count = int(private_lesson_count)
+        self.lesson_rate = 500
