@@ -125,3 +125,35 @@ class AnalyticsManager(BaseManager):
 
         Bu metot şu verileri hesaplar:
         1. Toplam kayıtlı üye sayısı.
+        2. Toplam çalışan personel sayısı.
+        3. Gerçekleşen toplam finansal işlem adedi.
+        4. Toplam Gelir (Income).
+        5. Toplam Gider (Expense).
+        6. Net Kasa Durumu (Gelir - Gider).
+
+        Returns:
+            dict: İstatistik başlıklarını ve değerlerini içeren sözlük.
+        """
+        total_members = len(self._mm.members)
+        total_staff = len(self._hrm.staff_list)
+        total_transactions = len(self._fm.transactions)
+        
+        # Gelir ve Gider hesaplaması (List Comprehension kullanarak)
+        income = sum(t.amount for t in self._fm.transactions if t.t_type == "GELİR")
+        expense = sum(t.amount for t in self._fm.transactions if t.t_type == "GİDER")
+        
+        return {
+            "Toplam Üye": total_members,
+            "Toplam Personel": total_staff,
+            "Finansal İşlem Sayısı": total_transactions,
+            "Toplam Gelir": f"{income:,.2f} TL",
+            "Toplam Gider": f"{expense:,.2f} TL",
+            "Net Kasa": f"{(income - expense):,.2f} TL"
+        }
+
+    def analyze_member_demographics(self):
+        """
+        Üye tabanının demografik yapısını (Yaş ve Vücut Tipi) analiz eder.
+
+        Bu analiz, pazarlama stratejileri ve antrenman programı planlaması
+        için kritik öneme sahiptir.

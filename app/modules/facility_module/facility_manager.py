@@ -111,3 +111,31 @@ class FacilityManager(BaseManager):
             self.show_success_message(f"{MSG_SUCCESS_DELETE} {found.name}")
         else:
             self.show_error_message(MSG_ERR_NOT_FOUND)
+
+    def list_items(self):
+        print(f"\n{'ID':<10} {'AD':<25} {'TÜR':<15} {'DURUM':<10}")
+        print("-" * 65)
+        for r in self.resources:
+            r_type = "Saha" if isinstance(r, SportsCourt) else "Ekipman"
+            status_symbol = "🟢" if r.status == "Aktif" else "🔴"
+            print(f"{r.resource_id:<10} {r.name:<25} {r_type:<15} {status_symbol} {r.status}")
+        print("-" * 65)
+
+    def update_item(self, item_id, **kwargs):
+        target = None
+        for r in self.resources:
+            if r.resource_id == item_id:
+                target = r
+                break
+        
+        if target:
+            if "status" in kwargs:
+                target.status = kwargs["status"]
+                self._save_resources()
+                self.show_success_message(MSG_SUCCESS_UPDATE)
+        else:
+            self.show_error_message(MSG_ERR_NOT_FOUND)
+
+    def make_reservation(self, court_id, date, hour, member_name):
+        """
+        Belirtilen saha ve saat için yeni bir rezervasyon kaydı oluşturur.

@@ -100,3 +100,28 @@ class DataSeeder:
                 success += 1
                 self.generated_count += 1
             except Exception as e:
+                # Hata olsa bile devam et (Test amaçlı)
+                pass
+            
+            # Sistem yükünü simüle et
+            if self.CONFIG["verbose"] and i % 10 == 0:
+                print(f"  -> {i}/{count} üye işlendi...")
+                
+        print(f"[SEEDER] {success} üye başarıyla veritabanına eklendi.")
+
+    def seed_staff(self, count=20):
+        print(f"\n[SEEDER] {count} adet personel işe alım simülasyonu...")
+        for i in range(count):
+            name = random.choice(self.NAMES)
+            surname = random.choice(self.SURNAMES)
+            phone = self.generate_random_phone()
+            # Asgari ücret üstünde rastgele maaş
+            salary = str(random.randint(17002, 45000))
+            type_choice = random.choice(["1", "2"]) 
+            
+            try:
+                self._hr_mgr.add_item(
+                    name=name, surname=surname, phone=phone, 
+                    salary=salary, type=type_choice
+                )
+                self.generated_count += 1

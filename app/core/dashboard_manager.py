@@ -82,3 +82,24 @@ class DashboardManager:
         3. Her bir veri kalemi için 'normalize_value' metodu ile çubuk uzunluğu belirlenir.
         4. Renk kodları ve ASCII karakterleri birleştirilerek satır satır çizim yapılır.
         5. Görsellik için her satır arasına milisaniyelik gecikme (animasyon) eklenir.
+
+        Args:
+            title (str): Grafiğin başlığı.
+            data_dict (dict): Çizilecek veriler (Örn: {"Pazartesi": 100}).
+            color (str): Çubukların rengi ('BLUE', 'GREEN', 'RED').
+        """
+        if not data_dict:
+            print(f"\n[GRAFİK] {title} için veri yok.")
+            return
+
+        print(f"\n{ui.BOLD}📊 {title.upper()} 📊{ui.ENDC}")
+        print("-" * 50)
+        
+        # Ölçekleme referansı
+        max_val = max(data_dict.values())
+        # Hizalama referansı
+        max_label_len = max([len(str(k)) for k in data_dict.keys()])
+        
+        graph_width = 40
+        
+        for label, value in data_dict.items():

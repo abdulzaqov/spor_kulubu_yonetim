@@ -87,3 +87,26 @@ def get_developer_notes():
     /data        -> JSON veritabanı dosyaları
     /logs        -> Sistem logları
     
+    Kod Standartları:
+    - Tüm sınıflar için docstring zorunludur.
+    - Public metotlar için type hints kullanılmalıdır.
+    - Magic string'ler constants.py'de tanımlanmalıdır.
+    - Her modül kendi exception sınıflarını kullanmalıdır.
+    
+    Test Stratejisi:
+    - Unit testler her modül için yazılmalıdır.
+    - Integration testler kritik akışlar için gereklidir.
+    - Mock objeler test izolasyonu için kullanılmalıdır.
+    
+    Performans Notları:
+    - Büyük veri setleri için lazy loading düşünülmelidir.
+    - JSON dosyaları yerine veritabanı geçişi planlanmalıdır.
+    - Caching mekanizması sık kullanılan veriler için eklenebilir.
+    """
+    
+def get_api_documentation():
+    """
+    API dokümantasyonunu döndürür (Gelecek özellik için).
+    """
+    return """
+    API DOKÜMANTASYONU

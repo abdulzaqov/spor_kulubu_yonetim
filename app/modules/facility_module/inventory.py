@@ -100,3 +100,29 @@ class SportsCourt(Resource):
         try:
             val = float(value)
             if val < 0:
+                print("[HATA] Fiyat negatif olamaz.")
+                raise ValueError("Fiyat negatif olamaz.")
+            
+            if val > 5000:
+                print(f"[UYARI] {val} TL saatlik ücret piyasa ortalamasının çok üzerinde.")
+            
+            self._price_per_hour = val
+            print("[BAŞARILI] Fiyat etiketi güncellendi.")
+        except ValueError:
+            print("[HATA] Fiyat sayısal olmalıdır.")
+            raise
+
+    @property
+    def reservations(self):
+        return self._reservations
+
+    @reservations.setter
+    def reservations(self, value):
+        if isinstance(value, list):
+            self._reservations = value
+
+    def add_reservation(self, date, hour, member_name):
+        self._reservations.append({
+            "date": date,
+            "hour": hour,
+            "member": member_name,
