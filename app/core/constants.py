@@ -48,3 +48,19 @@ MSG_ERR_PERMISSION = "Bu işlem için yetkiniz bulunmamaktadır."
 MSG_ERR_FILE_READ = "Veri dosyası okunamadı veya bozuk."
 MSG_ERR_FILE_WRITE = "Veriler diske yazılamadı."
 MSG_ERR_CONFLICT = "Çakışma tespit edildi (Örn: Dolu rezervasyon)."
+
+# --- ÜYELİK TİPLERİ ---
+MEMBERSHIP_GOLD = "Gold"
+MEMBERSHIP_SILVER = "Silver"
+MEMBERSHIP_BRONZE = "Bronze"
+MEMBERSHIP_STUDENT = "Öğrenci"
+
+# --- PERSONEL ROLLERİ ---
+ROLE_ADMIN = "ADMIN"
+ROLE_USER = "USER"
+ROLE_TRAINER = "Antrenör"
+ROLE_OFFICE = "Ofis Personeli"
+
+# --- FİNANS KATEGORİLERİ ---
+CAT_INCOME_DUES = "Aidat"
+CAT_INCOME_SALES = "Ürün Satışı"

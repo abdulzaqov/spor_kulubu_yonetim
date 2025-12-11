@@ -156,3 +156,56 @@ class DateHelper:
             int: Gün farkı (mutlak değer).
         """
         try:
+            delta = abs(end_date - start_date)
+            return delta.days
+        except (TypeError, ValueError):
+            return 0
+
+
+class NumberFormatter:
+    """
+    Sayı formatlama işlemleri için yardımcı sınıf.
+    """
+    
+    @staticmethod
+    def format_currency(amount: float, currency: str = "TL") -> str:
+        """
+        Para birimi formatında sayıyı string'e çevirir.
+        
+        Args:
+            amount: Formatlanacak tutar.
+            currency: Para birimi (varsayılan: TL).
+            
+        Returns:
+            str: Formatlanmış para string'i.
+        """
+        try:
+            if currency == "TL":
+                return CURRENCY_FMT.format(amount)
+            else:
+                return f"{amount:,.2f} {currency}"
+        except (ValueError, TypeError):
+            return "0.00 " + currency
+    
+    @staticmethod
+    def format_percentage(value: float, decimals: int = 2) -> str:
+        """
+        Yüzde formatında sayıyı string'e çevirir.
+        
+        Args:
+            value: Formatlanacak değer (0-1 arası veya 0-100 arası).
+            decimals: Ondalık basamak sayısı.
+            
+        Returns:
+            str: Formatlanmış yüzde string'i.
+        """
+        try:
+            # Eğer 0-1 arasındaysa 100 ile çarp
+            if 0 <= value <= 1:
+                value = value * 100
+            
+            return f"{value:.{decimals}f}%"
+        except (ValueError, TypeError):
+            return "0.00%"
+    
+    @staticmethod

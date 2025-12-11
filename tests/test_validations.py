@@ -20,3 +20,10 @@ class TestValidations(unittest.TestCase):
         """Member sınıfındaki email doğrulama testleri."""
         # Geçerli senaryolar
         self.assertTrue(Member.validate_email_format("test@example.com"))
+        self.assertTrue(Member.validate_email_format("ali.veli@okul.edu.tr"))
+        
+        # Geçersiz senaryolar
+        self.assertFalse(Member.validate_email_format("hataliemail"))
+        self.assertFalse(Member.validate_email_format("test@com"))
+        self.assertFalse(Member.validate_email_format(""))
+        self.assertFalse(Member.validate_email_format(None))

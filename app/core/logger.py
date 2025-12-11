@@ -32,3 +32,14 @@ class Logger:
         # Log klasörü çalışma anında değiştirilemez kuralı
         print("[LOGGER] Uyarı: Log dizini değiştirilemez.")
 
+    @staticmethod
+    def get_timestamp():
+        return datetime.datetime.now().strftime(DATETIME_FMT + ".%f")[:-3]
+
+    @classmethod
+    def get_log_filename(cls):
+        date_str = datetime.datetime.now().strftime("%Y-%m-%d")
+        return f"log_{date_str}.txt"
+
+    def _write_to_file(self, level, message, module="SYSTEM"):
+        filename = self.get_log_filename()

@@ -18,3 +18,9 @@ class TestModels(unittest.TestCase):
         
         # İsimlerin formatlanması kontrolü
         self.assertEqual(m.name, "Ali") # Capitalize
+        self.assertEqual(m.surname, "VELI") # Upper
+
+        # Hatalı atama testi (Setter validasyonu)
+        with self.assertRaises(ValueError):
+            m.weight = -5 # Negatif kilo hatası
+            

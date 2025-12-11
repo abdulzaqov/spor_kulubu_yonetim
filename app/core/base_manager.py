@@ -49,3 +49,20 @@ class BaseManager(ABC):
     @abstractmethod
     def remove_item(self, item_id): pass
 
+    @abstractmethod
+    def list_items(self): pass
+
+    @abstractmethod
+    def update_item(self, item_id, **kwargs): pass
+
+    def export_to_html(self, data_list, filename_prefix):
+        # HTML raporu oluştur
+        if not data_list:
+            self.show_error_message("Dışa aktarılacak veri yok.")
+            return
+
+        # Property kullanımı
+        if not os.path.exists(self.report_dir):
+            os.makedirs(self.report_dir)
+
+        filename = f"{filename_prefix}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.html"

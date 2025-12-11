@@ -22,3 +22,11 @@ class TestIntegration(unittest.TestCase):
         MemberManager.DATA_FILE = self.test_member_file
         FinanceManager.DATA_FILE = self.test_finance_file
         
+        self.mm = MemberManager()
+        self.fm = FinanceManager()
+
+    def tearDown(self):
+        """Her testten sonra çalışır, temizlik yapar."""
+        if os.path.exists("data/" + self.test_member_file):
+            os.remove("data/" + self.test_member_file)
+        if os.path.exists("data/" + self.test_finance_file):

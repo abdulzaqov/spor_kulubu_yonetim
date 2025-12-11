@@ -151,3 +151,54 @@ class MainApp:
                 
                 update_data = {}
                 if name: update_data["name"] = name
+                if surname: update_data["surname"] = surname
+                if phone: update_data["phone"] = phone
+                if weight: update_data["weight"] = weight
+                
+                if update_data:
+                    self.member_manager.update_item(m_id, **update_data)
+
+            elif choice == '5':
+                m_id = ui.input_box("Raporlanacak ID")
+                self.member_manager.generate_health_report(m_id)
+                input("Devam...")
+
+            elif choice == '6':
+                m_id = ui.input_box("Program ID")
+                self.member_manager.create_workout_program(m_id)
+                input("Devam...")
+
+            elif choice == '7':
+                data = [m.to_dict() for m in self.member_manager.members]
+                self.member_manager.export_to_html(data, "Uye_Listesi")
+
+            elif choice == '9':
+                break
+
+    def handle_hr_operations(self):
+        while True:
+            ui.print_header(MENU_HR_TITLE)
+            ui.print_menu_item("1", "Personel İşe Al")
+            ui.print_menu_item("2", "Personel Listesi")
+            ui.print_menu_item("3", "Personel Çıkar")
+            ui.print_menu_item("4", "Maaş Bordrosu")
+            ui.print_menu_item("5", "HTML Raporu")
+            ui.print_menu_item("9", "Geri Dön")
+            
+            choice = ui.input_box("Seçim")
+            
+            if choice == '1':
+                print("1: Antrenör | 2: Ofis")
+                p_type = ui.input_box("Tip")
+                name = ui.input_box("Ad")
+                surname = ui.input_box("Soyad")
+                phone = ui.input_box("Tel")
+                salary = ui.input_box("Maaş")
+                self.hr_manager.add_item(name=name, surname=surname, phone=phone, salary=salary, type=p_type)
+            
+            elif choice == '2':
+                staff = self.hr_manager.staff_list
+                headers = ["ID", "Ad Soyad", "Rol", "Maaş"]
+                rows = [[s.staff_id, s.full_name, s.role, s.base_salary] for s in staff]
+                ui.print_table(headers, rows)
+                input("Devam...")

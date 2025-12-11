@@ -53,3 +53,21 @@ class BackupService:
         print("\n[BACKUP] Yedekleme işlemi başlatılıyor...")
         
         # Data klasörü var mı kontrol et
+        if not os.path.exists(self.data_dir):
+            print("[HATA] Yedeklenecek veri klasörü bulunamadı.")
+            return False
+
+        timestamp = self.get_timestamp()
+        backup_name = f"backup_{timestamp}"
+        backup_path = os.path.join(self.backup_dir, backup_name)
+
+        try:
+            # Klasörü kopyala
+            shutil.copytree(self.data_dir, backup_path)
+            
+            print(f"[BAŞARILI] {MSG_SUCCESS_BACKUP}: {backup_name}")
+            system_logger.log_info(f"Yedek alındı: {backup_name}", "BACKUP")
+            
+            # Eski yedekleri temizle
+            self._cleanup_old_backups()
+            return True
