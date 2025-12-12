@@ -27,3 +27,11 @@ class TestValidations(unittest.TestCase):
         self.assertFalse(Member.validate_email_format("test@com"))
         self.assertFalse(Member.validate_email_format(""))
         self.assertFalse(Member.validate_email_format(None))
+
+    def test_phone_validation(self):
+        """Staff sınıfındaki telefon doğrulama testleri."""
+        # Geçerli
+        self.assertTrue(Staff.validate_phone_number("5551234567"))
+        
+        # Geçersiz
+        self.assertFalse(Staff.validate_phone_number("123")) # Çok kısa

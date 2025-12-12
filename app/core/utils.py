@@ -209,3 +209,56 @@ class NumberFormatter:
             return "0.00%"
     
     @staticmethod
+    def safe_float(value: Any, default: float = 0.0) -> float:
+        """
+        Güvenli float dönüşümü yapar.
+        
+        Args:
+            value: Dönüştürülecek değer.
+            default: Hata durumunda döndürülecek varsayılan değer.
+            
+        Returns:
+            float: Dönüştürülmüş float değeri.
+        """
+        try:
+            return float(value)
+        except (ValueError, TypeError):
+            return default
+    
+    @staticmethod
+    def safe_int(value: Any, default: int = 0) -> int:
+        """
+        Güvenli integer dönüşümü yapar.
+        
+        Args:
+            value: Dönüştürülecek değer.
+            default: Hata durumunda döndürülecek varsayılan değer.
+            
+        Returns:
+            int: Dönüştürülmüş integer değeri.
+        """
+        try:
+            return int(float(value))  # Önce float'a çevir, sonra int'e
+        except (ValueError, TypeError):
+            return default
+
+
+class DataValidator:
+    """
+    Veri doğrulama işlemleri için yardımcı sınıf.
+    """
+    
+    @staticmethod
+    def validate_email(email: str) -> bool:
+        """
+        Email adresinin geçerliliğini kontrol eder.
+        
+        Args:
+            email: Kontrol edilecek email adresi.
+            
+        Returns:
+            bool: Geçerliyse True, değilse False.
+        """
+        if not email or len(email) < 5:
+            return False
+        

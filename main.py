@@ -202,3 +202,54 @@ class MainApp:
                 rows = [[s.staff_id, s.full_name, s.role, s.base_salary] for s in staff]
                 ui.print_table(headers, rows)
                 input("Devam...")
+            
+            elif choice == '3':
+                p_id = ui.input_box("Silinecek ID")
+                self.hr_manager.remove_item(p_id)
+            
+            elif choice == '4':
+                self.hr_manager.payroll_report()
+                input("Devam...")
+
+            elif choice == '5':
+                data = [s.to_dict() for s in self.hr_manager.staff_list]
+                self.hr_manager.export_to_html(data, "Personel_Listesi")
+
+            elif choice == '9':
+                break
+
+    def handle_facility_operations(self):
+        while True:
+            ui.print_header(MENU_FACILITY_TITLE)
+            ui.print_menu_item("1", "Saha/Ekipman Ekle")
+            ui.print_menu_item("2", "Envanter Listesi")
+            ui.print_menu_item("3", "Rezervasyon Yap")
+            ui.print_menu_item("4", "Bakım Raporu")
+            ui.print_menu_item("5", "Durum Değiştir")
+            ui.print_menu_item("9", "Geri Dön")
+            
+            choice = ui.input_box("Seçim")
+            
+            if choice == '1':
+                t = ui.input_box("Tip (1:Saha, 2:Ekipman)")
+                name = ui.input_box("Ad")
+                if t == '1':
+                    sport = ui.input_box("Spor")
+                    price = ui.input_box("Fiyat")
+                    self.facility_manager.add_item(type=t, name=name, sport=sport, price=price)
+                elif t == '2':
+                    self.facility_manager.add_item(type=t, name=name)
+
+            elif choice == '2':
+                # Tablo
+                res = self.facility_manager.resources
+                headers = ["ID", "Ad", "Durum"]
+                rows = [[r.resource_id, r.name, r.status] for r in res]
+                ui.print_table(headers, rows)
+                input("Devam...")
+
+            elif choice == '3':
+                c_id = ui.input_box("Saha ID")
+                date = ui.input_box("Tarih")
+                hour = ui.input_box("Saat")
+                m_name = ui.input_box("Üye Adı")

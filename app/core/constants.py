@@ -64,3 +64,19 @@ ROLE_OFFICE = "Ofis Personeli"
 # --- FİNANS KATEGORİLERİ ---
 CAT_INCOME_DUES = "Aidat"
 CAT_INCOME_SALES = "Ürün Satışı"
+CAT_EXPENSE_RENT = "Kira"
+CAT_EXPENSE_SALARY = "Maaş Ödemesi"
+CAT_EXPENSE_BILLS = "Faturalar"
+
+# --- LOG MESAJLARI ---
+LOG_SYS_START = "Sistem başlatıldı."
+LOG_SYS_STOP = "Sistem kapatıldı."
+LOG_AUTH_LOGIN = "Kullanıcı girişi: {}"
+LOG_AUTH_FAIL = "Başarısız giriş denemesi: {}"
+LOG_DATA_ADD = "Yeni veri eklendi: {}"
+LOG_DATA_DEL = "Veri silindi: {}"
+
+# --- FORMATLAR ---
+DATE_FMT = "%Y-%m-%d"
+DATETIME_FMT = "%Y-%m-%d %H:%M:%S"
+CURRENCY_FMT = "{:,.2f} TL"

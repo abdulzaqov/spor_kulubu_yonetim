@@ -71,3 +71,21 @@ class BackupService:
             # Eski yedekleri temizle
             self._cleanup_old_backups()
             return True
+            
+        except Exception as e:
+            err_msg = f"Yedekleme sırasında hata: {e}"
+            print(f"[HATA] {err_msg}")
+            system_logger.log_error(err_msg, "BACKUP")
+            return False
+
+    def list_backups(self):
+        """Mevcut yedekleri listeler."""
+        if not os.path.exists(self.backup_dir):
+            print("Henüz hiç yedek alınmamış.")
+            return []
+
+        backups = sorted(os.listdir(self.backup_dir), reverse=True)
+        print("\n--- MEVCUT YEDEKLER ---")
+        for i, bk in enumerate(backups):
+            print(f"{i+1}. {bk}")
+        print("-" * 30)

@@ -66,3 +66,20 @@ class BaseManager(ABC):
             os.makedirs(self.report_dir)
 
         filename = f"{filename_prefix}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.html"
+        filepath = os.path.join(self.report_dir, filename)
+        
+        system_logger.log_info(f"HTML raporu oluşturuluyor: {filename}", self.get_module_name())
+
+        try:
+            html_content = f"""
+            <html>
+            <head>
+                <title>{filename_prefix} Raporu</title>
+                <style>
+                    body {{ font-family: Arial, sans-serif; margin: 20px; }}
+                    h1 {{ color: #2c3e50; }}
+                    table {{ border-collapse: collapse; width: 100%; }}
+                    th, td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
+                    th {{ background-color: #4CAF50; color: white; }}
+                    tr:nth-child(even) {{ background-color: #f2f2f2; }}
+                </style>

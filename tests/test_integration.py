@@ -30,3 +30,11 @@ class TestIntegration(unittest.TestCase):
         if os.path.exists("data/" + self.test_member_file):
             os.remove("data/" + self.test_member_file)
         if os.path.exists("data/" + self.test_finance_file):
+            os.remove("data/" + self.test_finance_file)
+
+    def test_full_scenario(self):
+        """
+        Senaryo:
+        1. Üye ekle.
+        2. Üyeden aidat al (Finans'a işle).
+        3. Raporları kontrol et.

@@ -68,3 +68,21 @@ class TestAdvancedFeatures(unittest.TestCase):
         """Yedekleme servisinin dosya oluşturup oluşturmadığını test eder."""
         bs = BackupService()
         # Test ortamı için dizinleri değiştir (Monkey Patching)
+        bs._BACKUP_DIR = "test_backups"
+        
+        # Yedek oluştur
+        result = bs.create_backup()
+        
+        # Sonucun başarılı olması lazım (Data klasörü varsa)
+        if os.path.exists("data"):
+            self.assertTrue(result)
+            # Klasörün oluştuğunu teyit et
+            backups = os.listdir("test_backups")
+            self.assertTrue(len(backups) > 0)
+        else:
+            # Data klasörü yoksa False dönmesi normal
+            self.assertFalse(result)
+
+    # --- BİLDİRİM (NOTIFICATION) TESTLERİ ---
+
+    def test_notification_templates(self):

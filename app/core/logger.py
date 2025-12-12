@@ -43,3 +43,15 @@ class Logger:
 
     def _write_to_file(self, level, message, module="SYSTEM"):
         filename = self.get_log_filename()
+        filepath = os.path.join(self.log_dir, filename) # Property kullanımı
+        
+        timestamp = self.get_timestamp()
+        formatted_message = f"[{timestamp}] [{level:<8}] [{module:<10}] {message}\n"
+        
+        try:
+            with open(filepath, "a", encoding="utf-8") as f:
+                f.write(formatted_message)
+        except Exception as e:
+            print(f"[LOGGER HATASI] Dosyaya yazılamadı: {e}")
+
+    def log_info(self, message, module="GENERAL"):

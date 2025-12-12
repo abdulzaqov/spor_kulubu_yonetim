@@ -24,3 +24,9 @@ class TestModels(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.weight = -5 # Negatif kilo hatası
             
+        with self.assertRaises(ValueError):
+            m.phone = "abc" # Hatalı telefon
+
+    def test_trainer_salary(self):
+        """Antrenör maaş hesaplama (Polymorphism) testi."""
+        # 17002 Taban maaş, 10 ders
