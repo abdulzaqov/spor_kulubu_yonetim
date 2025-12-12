@@ -103,3 +103,24 @@ class DashboardManager:
         graph_width = 40
         
         for label, value in data_dict.items():
+            # Çubuk uzunluğunu hesapla
+            bar_len = self.normalize_value(value, max_val, graph_width)
+            
+            # Renk seçimi (UI Manager sabitlerini kullanır)
+            bar_color = ui.OKBLUE if color == "BLUE" else ui.OKGREEN
+            if color == "RED": bar_color = ui.FAIL
+            
+            # Çubuğu oluştur
+            bar_str = bar_color + (self.BAR_CHAR * bar_len) + ui.ENDC
+            
+            # Formatlı yazdırma (Alignment)
+            # Yapı: Etiket (Sola dayalı) | Grafik Çubuğu (Renkli) (Sayısal Değer)
+            print(f"{label:<{max_label_len}} | {bar_str} ({value})")
+            
+            # Animasyon efekti
+            time.sleep(0.05)
+            
+        print("-" * 50 + "\n")
+
+    def show_main_dashboard(self):
+        """

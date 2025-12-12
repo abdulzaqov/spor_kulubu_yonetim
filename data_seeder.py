@@ -125,3 +125,29 @@ class DataSeeder:
                     salary=salary, type=type_choice
                 )
                 self.generated_count += 1
+            except Exception:
+                pass
+        print(f"[SEEDER] İK modülü verileri tamamlandı.")
+
+    def seed_facility(self):
+        print("\n[SEEDER] Tesis ve envanter verileri yükleniyor...")
+        items = [
+            ("1", "Olimpik Yüzme Havuzu", "Yüzme", "400"),
+            ("1", "Tenis Kortu A", "Tenis", "250"),
+            ("1", "Tenis Kortu B", "Tenis", "250"),
+            ("1", "Kapalı Basketbol Sahası", "Basketbol", "300"),
+            ("1", "Profesyonel Boks Ringi", "Boks", "150"),
+            ("1", "Halı Saha (Açık)", "Futbol", "600"),
+            ("2", "Koşu Bandı (Matrix)", None, None),
+            ("2", "Eliptik Bisiklet", None, None),
+            ("2", "Kürek Makinesi", None, None),
+            ("2", "Serbest Ağırlık Seti", None, None),
+            ("2", "Leg Press Makinesi", None, None)
+        ]
+        
+        for item in items:
+            t, name, sport, price = item
+            if t == "1":
+                self._facility_mgr.add_item(type=t, name=name, sport=sport, price=price)
+            else:
+                self._facility_mgr.add_item(type=t, name=name)

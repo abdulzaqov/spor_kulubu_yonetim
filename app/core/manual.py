@@ -110,3 +110,25 @@ def get_api_documentation():
     """
     return """
     API DOKÜMANTASYONU
+    ------------------
+    Bu bölüm, sistemin REST API endpoint'lerini içerir.
+    (Şu anda CLI tabanlı çalışmaktadır, API özelliği gelecek sürümlerde eklenecektir.)
+    
+    Planlanan Endpoint'ler:
+    - GET /api/members - Üye listesi
+    - POST /api/members - Yeni üye ekleme
+    - GET /api/members/{id} - Üye detayı
+    - PUT /api/members/{id} - Üye güncelleme
+    - DELETE /api/members/{id} - Üye silme
+    
+    - GET /api/finance/transactions - İşlem listesi
+    - POST /api/finance/transactions - Yeni işlem
+    - GET /api/finance/report - Finansal rapor
+    
+    - GET /api/facility/resources - Tesis listesi
+    - POST /api/facility/reservations - Rezervasyon oluşturma
+    
+    Güvenlik:
+    - Tüm endpoint'ler JWT token ile korunacaktır.
+    - Rate limiting uygulanacaktır.
+    - CORS politikaları yapılandırılacaktır.

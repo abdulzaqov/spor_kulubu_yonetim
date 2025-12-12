@@ -126,3 +126,28 @@ class SportsCourt(Resource):
             "date": date,
             "hour": hour,
             "member": member_name,
+            "timestamp": datetime.datetime.now().strftime(DATETIME_FMT)
+        })
+
+    def to_dict(self):
+        data = super().to_dict()
+        data.update({
+            "sport_type": self._sport_type,
+            "price_per_hour": self._price_per_hour,
+            "reservations": self._reservations
+        })
+        return data
+
+# Spor Ekipmanı sınıfı (Resource'dan türetildi).
+class Equipment(Resource):
+    
+    MAINTENANCE_PERIOD_DAYS = 30
+
+    def __init__(self, r_id, name, last_maintenance):
+        super().__init__(r_id, name)
+        self._last_maintenance = last_maintenance
+
+    @staticmethod
+    def calculate_days_since(date_str):
+        try:
+            last = datetime.datetime.strptime(date_str, "%Y-%m-%d")

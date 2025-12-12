@@ -157,3 +157,35 @@ class AnalyticsManager(BaseManager):
 
         Bu analiz, pazarlama stratejileri ve antrenman programı planlaması
         için kritik öneme sahiptir.
+        
+        Yapılan işlemler:
+        1. Her üyenin yaşı hesaplanır ve yaş gruplarına (18-25, 26-35 vb.) ayrılır.
+        2. Her üyenin BMI değeri hesaplanır ve sağlık kategorilerine (Normal, Obez vb.) ayrılır.
+        3. Tüm üyelerin yaş ortalaması alınır.
+
+        Returns:
+            dict: Analiz sonuçlarını içeren yapı.
+                - average_age: Ortalama yaş.
+                - age_distribution: Yaş grupları dağılımı.
+                - bmi_distribution: BMI kategorileri dağılımı.
+        """
+        members = self._mm.members
+        if not members:
+            return {}
+
+        # Veri toplama havuzları
+        age_groups = {"18-25": 0, "26-35": 0, "36-50": 0, "50+": 0}
+        total_age = 0
+        
+        bmi_counts = {"Zayıf": 0, "Normal": 0, "Fazla Kilolu": 0, "Obez": 0}
+
+        for m in members:
+            # Yaş Analizi
+            age = m.calculate_age()
+            total_age += age
+            
+            if 18 <= age <= 25: age_groups["18-25"] += 1
+            elif 26 <= age <= 35: age_groups["26-35"] += 1
+            elif 36 <= age <= 50: age_groups["36-50"] += 1
+            else: age_groups["50+"] += 1
+

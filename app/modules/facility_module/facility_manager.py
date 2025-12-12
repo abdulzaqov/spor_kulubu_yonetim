@@ -139,3 +139,31 @@ class FacilityManager(BaseManager):
     def make_reservation(self, court_id, date, hour, member_name):
         """
         Belirtilen saha ve saat için yeni bir rezervasyon kaydı oluşturur.
+
+        Bu metot, projenin en kritik iş mantıklarından (Business Logic) birini barındırır.
+        Rezervasyon oluşturulmadan önce sırasıyla şu güvenlik kontrolleri yapılır:
+        
+        1. Tarih Formatı Kontrolü: Girilen tarihin 'YYYY-AA-GG' formatında olup olmadığı.
+        2. Çalışma Saatleri Kontrolü: Tesisin açık olduğu saatler (09:00 - 22:00) arası mı?
+        3. Saha Durum Kontrolü: Seçilen saha 'Bakımda' veya 'Arızalı' durumda mı?
+        4. Çakışma Kontrolü (Conflict Check): Seçilen tarih ve saatte başka bir üyenin
+           rezervasyonu var mı? (Bu adım çifte rezervasyonu önler).
+
+        Eğer tüm kontrollerden geçerse rezervasyon onaylanır ve veritabanına işlenir.
+
+        Args:
+            court_id (str): Rezervasyon yapılacak sahanın benzersiz ID'si.
+            date (str): Rezervasyon tarihi (YYYY-AA-GG).
+            hour (str/int): Rezervasyon saati (Sadece tam saatler, örn: 14).
+            member_name (str): Rezervasyonu yapan üyenin adı.
+
+        Returns:
+            None: Sonuç kullanıcıya mesaj olarak gösterilir.
+        """
+        
+        print("\n--- REZERVASYON İŞLEMİ ---")
+        
+        if not self.validate_date_string(date):
+            self.show_error_message(ERR_FACILITY_DATE_FORMAT)
+            return
+
