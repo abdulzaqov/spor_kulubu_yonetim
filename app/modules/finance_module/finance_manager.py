@@ -88,3 +88,26 @@ class FinanceManager(BaseManager):
         new_id = BaseManager.generate_unique_id()
 
         try:
+            new_trans = Transaction(new_id, t_type, cat, amount, desc)
+            
+            # Listeye property üzerinden erişim
+            self.transactions.append(new_trans)
+            self._save_transactions()
+            
+            formatted_amt = self.format_currency(new_trans.amount)
+            self.show_success_message(f"{MSG_SUCCESS_ADD} {t_type} işlemi: {formatted_amt}")
+
+        except ValueError as e:
+            self.show_error_message(f"Kayıt Hatası: {e}")
+
+    def remove_item(self, item_id):
+        found = False
+        for t in self.transactions:
+            if t.t_id == item_id:
+                self.transactions.remove(t)
+                found = True
+                break
+        
+        if found:
+            self._save_transactions()
+            self.show_success_message(MSG_SUCCESS_DELETE)

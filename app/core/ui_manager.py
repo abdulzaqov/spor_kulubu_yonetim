@@ -72,3 +72,22 @@ class UIManager:
         width = 60
         print(f"{self.OKCYAN}{self.CORNER_TL}" + self.BORDER_H * width + f"{self.CORNER_TR}")
         print(f"{self.BORDER_V}{' ' * width}{self.BORDER_V}")
+        
+        title_padding = (width - len(title)) // 2
+        print(f"{self.BORDER_V}{' ' * title_padding}{self.BOLD}{title}{self.ENDC}{self.OKCYAN}{' ' * (width - title_padding - len(title))}{self.BORDER_V}")
+        
+        if subtitle:
+            sub_padding = (width - len(subtitle)) // 2
+            print(f"{self.BORDER_V}{' ' * sub_padding}{subtitle}{' ' * (width - sub_padding - len(subtitle))}{self.BORDER_V}")
+            
+        print(f"{self.BORDER_V}{' ' * width}{self.BORDER_V}")
+        print(f"{self.CORNER_BL}" + self.BORDER_H * width + f"{self.CORNER_BR}{self.ENDC}")
+        print()
+
+    def show_loading_bar(self, task_name, duration=1.0):
+        print(f"{task_name}...")
+        width = 40
+        steps = 20
+        # Property kullanımı
+        delay = duration / steps
+        

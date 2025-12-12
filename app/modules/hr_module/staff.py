@@ -89,3 +89,26 @@ class Trainer(Staff):
         super().__init__(staff_id, name, surname, phone, ROLE_TRAINER, base_salary)
         self.private_lesson_count = int(private_lesson_count)
         self.lesson_rate = 500
+
+    @staticmethod
+    def is_eligible_for_bonus(lesson_count):
+        return lesson_count > 20
+
+    @classmethod
+    def get_role_description(cls):
+        return "Antrenörler, üyelerin gelişiminden sorumludur ve ders başı prim alırlar."
+
+    @property
+    def private_lesson_count(self):
+        return self._private_lesson_count
+
+    @private_lesson_count.setter
+    def private_lesson_count(self, value):
+        print(f"[PERFORMANS] Özel ders sayısı giriliyor: {value}")
+        try:
+            val = int(value)
+            if val < 0:
+                print("[HATA] Ders sayısı negatif girildi.")
+                return 
+            
+            if val > 100:

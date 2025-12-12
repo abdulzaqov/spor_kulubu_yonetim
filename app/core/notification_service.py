@@ -98,3 +98,28 @@ class NotificationService:
 
     def send_bulk_announcement(self, member_list, message_text):
         """Toplu duyuru gönderimi."""
+        print(f"\n--- TOPLU DUYURU: {len(member_list)} Kişi ---")
+        count = 0
+        for m in member_list:
+            # Member nesnesinden veri çek
+            # (Dictionary veya Obje olabilir, kontrol et)
+            if isinstance(m, dict):
+                name = f"{m.get('name')} {m.get('surname')}"
+                contact = m.get('email')
+            else:
+                name = m.get_full_name()
+                contact = m.email
+            
+            if contact:
+                self._simulate_sending(self.TYPE_EMAIL, contact, message_text)
+                count += 1
+        
+        print(f"Toplu gönderim tamamlandı: {count}/{len(member_list)} başarılı.")
+    
+    def send_scheduled_notification(self, user_name, contact_info, template_key, scheduled_time, **kwargs):
+        """
+        Zamanlanmış bildirim gönderimi (Gelecek özellik için hazırlık).
+        
+        Args:
+            user_name: Kullanıcı adı.
+            contact_info: İletişim bilgisi.

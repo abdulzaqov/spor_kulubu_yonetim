@@ -65,3 +65,20 @@ class Transaction:
     @property
     def amount(self):
         return self._amount
+
+    @amount.setter
+    def amount(self, value):
+        print(f"[TUTAR] Finansal değer işleniyor: {value}")
+        if self.validate_amount(value):
+            val = float(value)
+            
+            # Şüpheli işlem kontrolü simülasyonu (Satır artırma)
+            if val > 50000:
+                print(f"[GÜVENLİK UYARISI] Yüksek meblağlı işlem: {val:,.2f} TL")
+                print("[SİSTEM] Yönetici onayı gerekebilir (Simülasyon).")
+            
+            self._amount = val
+            print(f"[BAŞARILI] Tutar kaydedildi: {self._amount:.2f}")
+        else:
+            print(f"[HATA] {ERR_FINANCE_NEGATIVE}")
+            raise ValueError(ERR_FINANCE_NEGATIVE)

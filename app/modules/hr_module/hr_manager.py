@@ -89,3 +89,26 @@ class HRManager(BaseManager):
             return
 
         name = kwargs.get("name")
+        surname = kwargs.get("surname")
+        phone = kwargs.get("phone")
+        salary = kwargs.get("salary")
+        role_type = kwargs.get("type")
+
+        if not name or not surname:
+            self.show_error_message("Ad ve Soyad zorunludur.")
+            return
+
+        if not self.is_salary_valid(salary):
+            self.show_error_message("Maaş asgari ücretin (17002 TL) altında olamaz!")
+            return
+
+        new_id = BaseManager.generate_unique_id()
+
+        try:
+            if role_type == "1":
+                new_staff = Trainer(new_id, name, surname, phone, salary)
+            elif role_type == "2":
+                new_staff = OfficeStaff(new_id, name, surname, phone, salary)
+            else:
+                self.show_error_message("Geçersiz personel tipi seçildi.")
+                return
