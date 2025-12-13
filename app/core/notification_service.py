@@ -123,3 +123,28 @@ class NotificationService:
         Args:
             user_name: Kullanıcı adı.
             contact_info: İletişim bilgisi.
+            template_key: Şablon anahtarı.
+            scheduled_time: Gönderim zamanı (datetime).
+            **kwargs: Şablon parametreleri.
+            
+        Returns:
+            bool: Başarılıysa True.
+        """
+        print(f"\n[ZAMANLANMIŞ BİLDİRİM] {user_name} için {scheduled_time} tarihinde gönderilecek.")
+        # Gerçek uygulamada bir zamanlayıcı (scheduler) kullanılabilir
+        return True
+    
+    def get_notification_history(self, limit: int = 10) -> List[Dict]:
+        """
+        Gönderilen bildirimlerin geçmişini döndürür (Simülasyon).
+        
+        Args:
+            limit: Döndürülecek kayıt sayısı.
+            
+        Returns:
+            List[Dict]: Bildirim geçmişi listesi.
+        """
+        # Gerçek uygulamada veritabanından çekilir
+        return [
+            {
+                "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),

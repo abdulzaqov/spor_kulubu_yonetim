@@ -112,3 +112,26 @@ class Trainer(Staff):
                 return 
             
             if val > 100:
+                print(f"[UYARI] {val} ders/ay çok yüksek bir performans. Hata olabilir mi?")
+            
+            self._private_lesson_count = val
+            print("[BAŞARILI] Ders sayısı güncellendi.")
+        except ValueError:
+            print("[HATA] Ders sayısı tam sayı olmalı.")
+
+    def calculate_total_salary(self):
+        bonus = self.private_lesson_count * self.lesson_rate * self.LESSON_BONUS_MULTIPLIER
+        total = self._base_salary + bonus
+        tax = total * 0.20
+        return total - tax
+
+# İdari işleri yürüten ofis personeli sınıfı.
+class OfficeStaff(Staff):
+    
+    OVERTIME_MULTIPLIER = 1.5
+
+    def __init__(self, staff_id, name, surname, phone, base_salary, overtime_hours=0):
+        super().__init__(staff_id, name, surname, phone, ROLE_OFFICE, base_salary)
+        self.overtime_hours = int(overtime_hours)
+        self.overtime_rate = 200
+

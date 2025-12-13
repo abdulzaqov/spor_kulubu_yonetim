@@ -91,3 +91,21 @@ class UIManager:
         # Property kullanımı
         delay = duration / steps
         
+        for i in range(steps + 1):
+            percent = int((i / steps) * 100)
+            filled = int((i / steps) * width)
+            bar = "█" * filled + "-" * (width - filled)
+            
+            color = self.OKGREEN if i == steps else self.OKBLUE
+            sys.stdout.write(f"\r{color}[{bar}] {percent}%{self.ENDC}")
+            sys.stdout.flush()
+            time.sleep(delay)
+        print("\n")
+
+    def print_menu_item(self, key, description):
+        print(f"  {self.BOLD}[{key}]{self.ENDC} {description}")
+
+    def print_table(self, headers, rows):
+        if not rows:
+            print(f"{self.WARNING}[TABLO] Gösterilecek veri yok.{self.ENDC}")
+            return

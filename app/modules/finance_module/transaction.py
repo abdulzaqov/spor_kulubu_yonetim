@@ -82,3 +82,19 @@ class Transaction:
         else:
             print(f"[HATA] {ERR_FINANCE_NEGATIVE}")
             raise ValueError(ERR_FINANCE_NEGATIVE)
+
+    @property
+    def description(self):
+        return self._description
+
+    @description.setter
+    def description(self, value):
+        print(f"[METİN] Açıklama güvenlik taraması: {value}")
+        text = str(value)
+        
+        # Yasaklı kelime taraması
+        for word in self.BANNED_WORDS:
+            if word in text.lower():
+                print(f"[GÜVENLİK BLOK] Yasaklı kelime tespit edildi: {word}")
+                raise ValueError("Açıklama uygunsuz kelimeler içeriyor.")
+        

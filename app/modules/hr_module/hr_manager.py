@@ -112,3 +112,26 @@ class HRManager(BaseManager):
             else:
                 self.show_error_message("Geçersiz personel tipi seçildi.")
                 return
+
+            # Property üzerinden listeye ekleme
+            self.staff_list.append(new_staff)
+            self._save_staff()
+            self.show_success_message(f"Tebrikler! {new_staff.full_name} kadroya dahil edildi.")
+
+        except ValueError as e:
+            self.show_error_message(f"Kayıt Hatası: {e}")
+
+    def remove_item(self, item_id):
+        target = None
+        for s in self.staff_list:
+            if s.staff_id == item_id:
+                target = s
+                break
+        
+        if target:
+            self.staff_list.remove(target)
+            self._save_staff()
+            self.show_success_message(f"{target.full_name} ile yollar ayrıldı.")
+        else:
+            self.show_error_message("Personel bulunamadı.")
+

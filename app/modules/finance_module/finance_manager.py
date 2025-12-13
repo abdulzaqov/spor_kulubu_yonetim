@@ -111,3 +111,25 @@ class FinanceManager(BaseManager):
         if found:
             self._save_transactions()
             self.show_success_message(MSG_SUCCESS_DELETE)
+        else:
+            self.show_error_message("İşlem bulunamadı.")
+
+    def list_items(self):
+        print(f"\n{'TARİH':<18} {'TÜR':<8} {'KATEGORİ':<15} {'TUTAR':<12} {'AÇIKLAMA'}")
+        print("-" * 75)
+        for t in self.transactions:
+            sign = "+" if t.t_type == "GELİR" else "-"
+            amt_str = f"{t.amount:.2f}"
+            print(f"{t.date:<18} {t.t_type:<8} {t.category:<15} {sign}{amt_str:<11} {t.description}")
+        print("-" * 75)
+        print(f"Toplam Kayıt Sayısı: {len(self.transactions)}")
+
+    def update_item(self, item_id, **kwargs):
+        print("[UYARI] Finansal kayıtların güvenliği gereği güncelleme yapılamaz. Kaydı silip yeniden ekleyin.")
+
+    def generate_general_report(self):
+        """
+        Şirketin genel mali durumunu analiz eden Bilanço Raporunu oluşturur.
+
+        Bu metot, kayıtlı tüm işlemleri tarayarak şunları hesaplar:
+        1. Toplam Gelirler (Aidatlar, Satışlar vb.)
