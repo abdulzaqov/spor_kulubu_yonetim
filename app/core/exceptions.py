@@ -140,3 +140,32 @@ class InvalidDateFormatException(ValidationException):
     """
     def __init__(self, provided_date, expected_format="YYYY-MM-DD"):
         message = f"Tarih formatı hatalı. Girilen: {provided_date}, Beklenen: {expected_format}"
+        super().__init__(message, field_name="date")
+
+class InvalidEmailFormatException(ValidationException):
+    """
+    Email formatı geçersiz olduğunda fırlatılır.
+    """
+    def __init__(self, email):
+        message = f"Geçersiz email formatı: {email}"
+        super().__init__(message, field_name="email")
+
+class InvalidPhoneFormatException(ValidationException):
+    """
+    Telefon numarası formatı geçersiz olduğunda fırlatılır.
+    """
+    def __init__(self, phone):
+        message = f"Geçersiz telefon formatı: {phone}"
+        super().__init__(message, field_name="phone")
+
+class ValueOutOfRangeException(ValidationException):
+    """
+    Değer izin verilen aralığın dışında olduğunda fırlatılır.
+    """
+    def __init__(self, value, min_val, max_val, field_name="value"):
+        message = f"{field_name} değeri ({value}) izin verilen aralık dışında ({min_val}-{max_val})"
+        super().__init__(message, field_name=field_name)
+        self.value = value
+        self.min_value = min_val
+        self.max_value = max_val
+

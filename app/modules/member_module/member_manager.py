@@ -188,3 +188,41 @@ class MemberManager(BaseManager):
 
         print(f"\n{'ID':<10} {'AD SOYAD':<25} {'ÜYELİK':<10} {'TELEFON':<15}")
         print("-" * 65)
+        for m in self.members:
+            print(f"{m.member_id:<10} {m.get_full_name():<25} {m.membership_type:<10} {m.phone:<15}")
+        print("-" * 65)
+        print(f"Toplam {len(self.members)} üye listelendi.\n")
+
+    # --- ANALİZ VE RAPORLAMA METOTLARI ---
+
+    def generate_health_report(self, member_id):
+        # Sağlık raporu oluştur
+        member = self._find_member_obj(member_id)
+        if not member:
+            self.show_error_message(ERR_MEMBER_NOT_FOUND)
+            return
+
+        bmi = self._calculate_bmi(member.weight, member.height)
+        bmi_status = self._get_bmi_status(bmi)
+        ideal_weight = self._calculate_ideal_weight(member.height)
+        
+        print("\n" + "*"*50)
+        print(f"     SAĞLIK RAPORU: {member.get_full_name().upper()}")
+        print("*"*50)
+        print(f"Yaş              : {member.calculate_age()}")
+        print(f"Boy / Kilo       : {member.height}cm / {member.weight}kg")
+        print(f"Vücut Kitle İnd. : {bmi:.2f}")
+        print(f"Durum            : {bmi_status}")
+        print(f"İdeal Kilo Aralığı: {ideal_weight} kg")
+        print("-" * 50)
+        
+        self._print_bmi_advice(bmi_status)
+        print("*"*50 + "\n")
+
+    def create_workout_program(self, member_id):
+        # Antrenman programı oluştur
+        member = self._find_member_obj(member_id)
+        if not member:
+            self.show_error_message(ERR_MEMBER_NOT_FOUND)
+            return
+

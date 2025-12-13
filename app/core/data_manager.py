@@ -55,3 +55,14 @@ class DataManager:
         except json.JSONDecodeError:
             # JSON formatı bozuksa
             print(f"[HATA] '{filename}' dosyası okunamadı. JSON formatı bozuk olabilir.")
+            return []
+        except Exception as e:
+            # Bilinmeyen diğer hatalar için
+            print(f"[KRİTİK HATA] Dosya okunurken beklenmedik bir hata oluştu: {e}")
+            return []
+
+    # Verilen veri listesini belirtilen JSON dosyasına kaydeden statik metot.
+    @staticmethod
+    def save_data(filename, data):
+        # Dosya yolunu al
+        file_path = DataManager._get_file_path(filename)

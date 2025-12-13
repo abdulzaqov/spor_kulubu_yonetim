@@ -167,3 +167,36 @@ class Member:
             
         except ValueError as e:
             print(f"[EXCEPTION] Kilo veri tipi hatası: {e}")
+            raise ValueError("Kilo sayısal bir değer olmalıdır.")
+
+    @property
+    def height(self):
+        return self._height
+
+    @height.setter
+    def height(self, value):
+        print(f"[SAĞLIK] Boy verisi işleniyor: {value} cm")
+        try:
+            val = float(value)
+            if val <= 50:
+                print(f"[HATA] {ERR_MEMBER_HEIGHT_RANGE}")
+                raise ValueError(ERR_MEMBER_HEIGHT_RANGE)
+            if val > 250:
+                print(f"[HATA] {ERR_MEMBER_HEIGHT_RANGE}")
+                raise ValueError(ERR_MEMBER_HEIGHT_RANGE)
+            
+            self._height = val
+            print("[BAŞARILI] Boy verisi kaydedildi.")
+        except ValueError:
+            print("[HATA] Boy verisi sayısal değil.")
+            raise ValueError("Boy sayısal bir değer olmalıdır.")
+
+    @property
+    def membership_type(self):
+        return self._membership_type
+
+    @membership_type.setter
+    def membership_type(self, value):
+        print(f"[ÜYELİK] Üyelik tipi kontrol ediliyor: {value}")
+        clean_val = str(value).capitalize()
+        

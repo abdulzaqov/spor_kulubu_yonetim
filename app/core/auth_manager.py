@@ -140,3 +140,31 @@ class AuthManager:
         if self._current_user:
             print(f"\n[AUTH] {MSG_SUCCESS_LOGOUT} Güle güle, {self._current_user['username']}!")
             system_logger.log_info(f"Çıkış yapıldı: {self._current_user['username']}", "AUTH")
+            self._current_user = None
+        else:
+            print("[HATA] Zaten oturum açık değil.")
+
+    def register_user(self, admin_username, new_username, new_password, role=ROLE_USER):
+        """Yeni kullanıcı oluşturma (Sadece Admin yapabilir)."""
+        print(f"\n[AUTH] Yeni kullanıcı kaydı: {new_username}")
+        
+        # Yetki kontrolü
+        if not self._current_user or self._current_user["role"] != ROLE_ADMIN:
+            print("[ERİŞİM ENGELİ] Bu işlemi sadece yöneticiler yapabilir.")
+            return False
+
+        # Validasyonlar
+        if len(new_password) < self.MIN_PASSWORD_LENGTH:
+            print(f"[HATA] Şifre en az {self.MIN_PASSWORD_LENGTH} karakter olmalı.")
+            return False
+        
+        if self._find_user(new_username):
+            print("[HATA] Bu kullanıcı adı zaten alınmış.")
+            return False
+
+        # Kayıt işlemi
+        new_user = {
+            "username": new_username,
+            "password_hash": self.hash_password(new_password),
+            "role": role,
+            "created_at": datetime.datetime.now().strftime(DATETIME_FMT),
