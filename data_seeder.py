@@ -151,3 +151,28 @@ class DataSeeder:
                 self._facility_mgr.add_item(type=t, name=name, sport=sport, price=price)
             else:
                 self._facility_mgr.add_item(type=t, name=name)
+            self.generated_count += 1
+        print("[SEEDER] Envanter veritabanı güncellendi.")
+
+    def seed_finance(self, count=100):
+        print(f"\n[SEEDER] {count} adet finansal işlem simüle ediliyor...")
+        income_cats = [CAT_INCOME_DUES, CAT_INCOME_SALES, "Özel Ders", "Saha Kiralama", "Sponsorluk"]
+        expense_cats = [CAT_EXPENSE_RENT, CAT_EXPENSE_SALARY, "Elektrik", "Su", "Temizlik", "Vergi", "Bakım"]
+        
+        for i in range(count):
+            if random.random() > 0.4: # %60 Gelir
+                t_type = "GELİR"
+                cat = random.choice(income_cats)
+                amt = str(random.randint(200, 5000))
+            else: # %40 Gider
+                t_type = "GİDER"
+                cat = random.choice(expense_cats)
+                amt = str(random.randint(500, 10000))
+                
+            desc = f"Simülasyon İşlemi #{i+1000}"
+            
+            self._finance_mgr.add_item(
+                type=t_type, category=cat, amount=amt, description=desc
+            )
+            self.generated_count += 1
+        print("[SEEDER] Muhasebe kayıtları oluşturuldu.")

@@ -124,3 +124,24 @@ class DashboardManager:
 
     def show_main_dashboard(self):
         """
+        Yönetici ana kontrol panelini (Dashboard) oluşturur ve görüntüler.
+
+        Bu metot, sistemdeki tüm önemli metrikleri tek bir ekranda toplar.
+        Sırasıyla şu bileşenleri çizer:
+        1. Sayısal Özet Panosu (Toplam Üye, Ciro vb.)
+        2. Üye Demografisi Grafikleri (Yaş ve BMI Dağılımı)
+        3. Finansal Durum Grafikleri (Gelir/Gider Dağılımı)
+
+        Kullanıcı arayüzünü temizlemek için önce ekranı siler.
+        """
+        ui.clear_screen()
+        ui.print_header("YÖNETİCİ KONTROL PANELİ (DASHBOARD)")
+        
+        # 1. Genel İstatistikler Tablosu
+        stats = self.analytics.get_general_stats()
+        print(f"{ui.OKCYAN}--- GENEL DURUM ---{ui.ENDC}")
+        for k, v in stats.items():
+            print(f" > {k:<25}: {ui.BOLD}{v}{ui.ENDC}")
+        print()
+        
+        # 2. Üye Demografisi (Grafiksel Gösterim)

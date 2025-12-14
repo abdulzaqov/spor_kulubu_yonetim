@@ -167,3 +167,31 @@ class FacilityManager(BaseManager):
             self.show_error_message(ERR_FACILITY_DATE_FORMAT)
             return
 
+        if not SportsCourt.is_hour_valid(hour):
+            self.show_error_message(ERR_FACILITY_CLOSED)
+            return
+
+        target_court = None
+        for r in self.resources:
+            if r.resource_id == court_id and isinstance(r, SportsCourt):
+                target_court = r
+                break
+        
+        if not target_court:
+            self.show_error_message("Belirtilen ID ile bir spor sahası bulunamadı.")
+            return
+
+        if target_court.status != "Aktif":
+            self.show_error_message(ERR_FACILITY_MAINTENANCE)
+            return
+
+        is_busy = False
+        busy_user = ""
+        for res in target_court.reservations:
+            if res["date"] == date and str(res["hour"]) == str(hour):
+                is_busy = True
+                busy_user = res["member"]
+                break
+        
+        if is_busy:
+            self.show_error_message(f"{ERR_FACILITY_CONFLICT} (Rezervasyon Sahibi: {busy_user})")

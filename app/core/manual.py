@@ -132,3 +132,25 @@ def get_api_documentation():
     - Tüm endpoint'ler JWT token ile korunacaktır.
     - Rate limiting uygulanacaktır.
     - CORS politikaları yapılandırılacaktır.
+    """
+    
+def get_troubleshooting_guide():
+    """
+    Sorun giderme kılavuzunu döndürür.
+    """
+    return """
+    SORUN GİDERME KILAVUZU
+    ----------------------
+    
+    1. GİRİŞ YAPAMIYORUM
+    - Kullanıcı adı ve şifrenin doğru olduğundan emin olun.
+    - Hesap kilitliyse yöneticiye başvurun.
+    - Şifre büyük/küçük harf duyarlıdır.
+    
+    2. VERİLER KAYDEDİLMİYOR
+    - 'data' klasörünün yazma izni olduğundan emin olun.
+    - Disk alanını kontrol edin.
+    - Log dosyalarını inceleyin.
+    
+    3. REZERVASYON YAPAMIYORUM
+    - Sahanın 'Aktif' durumda olduğundan emin olun.

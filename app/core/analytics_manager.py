@@ -189,3 +189,35 @@ class AnalyticsManager(BaseManager):
             elif 36 <= age <= 50: age_groups["36-50"] += 1
             else: age_groups["50+"] += 1
 
+            # Vücut Kitle İndeksi (BMI) Analizi
+            h_m = m.height / 100
+            if h_m > 0:
+                bmi = m.weight / (h_m ** 2)
+                if bmi < 18.5: bmi_counts["Zayıf"] += 1
+                elif bmi < 25: bmi_counts["Normal"] += 1
+                elif bmi < 30: bmi_counts["Fazla Kilolu"] += 1
+                else: bmi_counts["Obez"] += 1
+
+        avg_age = total_age / len(members) if members else 0
+        
+        return {
+            "average_age": avg_age,
+            "age_distribution": age_groups,
+            "bmi_distribution": bmi_counts
+        }
+
+    def analyze_financial_health(self):
+        """
+        Şirketin finansal sağlığını kategori bazlı olarak detaylı analiz eder.
+
+        Bu metot, gelir ve giderleri kategorilerine (örn: Aidat, Kira, Fatura)
+        göre gruplandırır. Hangi kalemden ne kadar kazanıldığı ve nereye
+        ne kadar harcandığı bilgisini çıkarır.
+
+        Algoritma:
+        1. Tüm finansal işlemler taranır.
+        2. İşlem tipine (GELİR/GİDER) göre ayrılır.
+        3. Kategori bazlı toplamlar sözlüklerde (Dictionary) biriktirilir.
+        4. En yüksek gelir kaynağı ve en büyük gider kalemi tespit edilir.
+
+        Returns:

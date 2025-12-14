@@ -151,3 +151,29 @@ class Equipment(Resource):
     def calculate_days_since(date_str):
         try:
             last = datetime.datetime.strptime(date_str, "%Y-%m-%d")
+            diff = datetime.datetime.now() - last
+            return diff.days
+        except ValueError:
+            return 9999
+
+    @classmethod
+    def get_maintenance_period(cls):
+        return cls.MAINTENANCE_PERIOD_DAYS
+
+    @property
+    def last_maintenance(self):
+        return self._last_maintenance
+    
+    @last_maintenance.setter
+    def last_maintenance(self, value):
+        print(f"[BAKIM] Son bakım tarihi giriliyor: {value}")
+        try:
+            # Tarih formatı kontrolü
+            datetime.datetime.strptime(str(value), DATE_FMT)
+            self._last_maintenance = value
+            print("[BAŞARILI] Bakım tarihi veritabanına işlendi.")
+        except ValueError:
+            print("[HATA] Tarih formatı YYYY-AA-GG olmalıdır.")
+            # Hata fırlatmıyoruz, eski değer kalsın diye pass geçebiliriz 
+            # veya varsayılan atayabiliriz.
+
