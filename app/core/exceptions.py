@@ -169,3 +169,31 @@ class ValueOutOfRangeException(ValidationException):
         self.min_value = min_val
         self.max_value = max_val
 
+# --- İŞ MANTIĞI HATALARI ---
+
+class BusinessRuleException(SKYSBaseException):
+    """
+    İş kuralı ihlali durumunda fırlatılır.
+    """
+    def __init__(self, message="İş kuralı ihlali.", rule_name=None):
+        super().__init__(message)
+        self.rule_name = rule_name
+
+class CapacityExceededException(BusinessRuleException):
+    """
+    Kapasite aşımı durumunda fırlatılır.
+    Örnek: Maksimum personel sayısına ulaşıldığında.
+    """
+    def __init__(self, current_count, max_capacity, entity_type="kayıt"):
+        message = f"{entity_type.capitalize()} kapasitesi aşıldı. Mevcut: {current_count}, Maksimum: {max_capacity}"
+        super().__init__(message, rule_name="capacity_limit")
+        self.current_count = current_count
+        self.max_capacity = max_capacity
+
+class TimeConflictException(BusinessRuleException):
+    """
+    Zaman çakışması durumunda fırlatılır.
+    Örnek: Aynı saatte iki rezervasyon yapılmaya çalışıldığında.
+    """
+    def __init__(self, conflicting_time, entity_name="işlem"):
+        message = f"{entity_name.capitalize()} için zaman çakışması: {conflicting_time}"

@@ -200,3 +200,37 @@ class Member:
         print(f"[ÜYELİK] Üyelik tipi kontrol ediliyor: {value}")
         clean_val = str(value).capitalize()
         
+        valid_types = [x.capitalize() for x in self.VALID_MEMBERSHIP_TYPES]
+        
+        if clean_val not in valid_types:
+             print(f"[UYARI] '{clean_val}' standart dışı bir üyelik tipi.")
+             print(f"[BİLGİ] Geçerli tipler: {', '.join(valid_types)}")
+        
+        self._membership_type = value
+        print(f"[BAŞARILI] Üyelik tipi ayarlandı: {self._membership_type}")
+
+    @property
+    def birth_year(self):
+        return self._birth_year
+
+    def get_full_name(self):
+        return f"{self.name} {self.surname}"
+
+    def calculate_age(self):
+        from datetime import datetime
+        current_year = datetime.now().year
+        try:
+            return current_year - int(self._birth_year)
+        except:
+            return 0
+
+    def to_dict(self):
+        return {
+            "id": self._member_id,
+            "name": self._name,
+            "surname": self._surname,
+            "phone": self._phone,
+            "email": self._email,
+            "birth_year": self._birth_year,
+            "weight": self._weight,
+            "height": self._height,

@@ -66,3 +66,14 @@ class DataManager:
     def save_data(filename, data):
         # Dosya yolunu al
         file_path = DataManager._get_file_path(filename)
+
+        # Verinin liste tipinde olduğundan emin ol (Veri bütünlüğü için)
+        if not isinstance(data, list):
+            print("[HATA] Kaydedilecek veri bir liste (List) formatında olmalıdır.")
+            return False
+
+        try:
+            # Dosyayı yazma modunda aç
+            with open(file_path, 'w', encoding='utf-8') as file:
+                # JSON verisini dosyaya yaz (indent=4 okunabilirlik sağlar)
+                json.dump(data, file, ensure_ascii=False, indent=4)

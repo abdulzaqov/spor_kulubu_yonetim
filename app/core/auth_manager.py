@@ -168,3 +168,31 @@ class AuthManager:
             "password_hash": self.hash_password(new_password),
             "role": role,
             "created_at": datetime.datetime.now().strftime(DATETIME_FMT),
+            "last_login": None,
+            "is_active": True
+        }
+        
+        self._users.append(new_user)
+        self._save_users()
+        print(f"[BAŞARILI] Kullanıcı oluşturuldu: {new_username} ({role})")
+        system_logger.log_info(f"Yeni kullanıcı oluşturuldu: {new_username} by {self._current_user['username']}", "AUTH")
+        return True
+
+    def change_password(self):
+        """Şifre değiştirme işlemi."""
+        if not self._current_user:
+            return
+
+        print("\n--- Şifre Değiştirme ---")
+        old_pass = input("Eski Şifre: ")
+        
+        if self.hash_password(old_pass) != self._current_user["password_hash"]:
+            print("[HATA] Eski şifre yanlış.")
+            return
+
+        new_pass = input("Yeni Şifre: ")
+        confirm_pass = input("Yeni Şifre (Tekrar): ")
+        
+        if new_pass != confirm_pass:
+            print("[HATA] Yeni şifreler eşleşmiyor.")
+            return

@@ -226,3 +226,41 @@ class MemberManager(BaseManager):
             self.show_error_message(ERR_MEMBER_NOT_FOUND)
             return
 
+        age = member.calculate_age()
+        bmi = self._calculate_bmi(member.weight, member.height)
+        
+        print(f"\n--- {member.get_full_name()} İÇİN HAFTALIK PROGRAM ---")
+        
+        program_type = ""
+        if age > 50:
+            program_type = "Low Impact"
+        elif bmi > 30:
+            program_type = "Fat Burn"
+        elif bmi < 19:
+            program_type = "Hypertrophy"
+        else:
+            program_type = "Athletic"
+
+        print(f"Program Türü: {program_type} (Kişisel Analize Göre)\n")
+        
+        days = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+        for day in days:
+            workout = self._get_daily_workout(day, program_type)
+            print(f"> {day:<10}: {workout}")
+
+    # --- STATİK YARDIMCI METOTLAR ---
+    
+    @staticmethod
+    def _calculate_bmi(weight, height):
+        # BMI hesapla
+        h_meter = height / 100
+        return weight / (h_meter ** 2)
+
+    @staticmethod
+    def _get_bmi_status(bmi):
+        # BMI durumunu belirle
+        if bmi < 18.5: return "Zayıf"
+        elif 18.5 <= bmi < 24.9: return "Normal"
+        elif 25.0 <= bmi < 29.9: return "Fazla Kilolu"
+        elif 30.0 <= bmi < 34.9: return "Obez (Tip 1)"
+        else: return "Aşırı Obez (Tip 2)"
