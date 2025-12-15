@@ -86,3 +86,20 @@ class TestAdvancedFeatures(unittest.TestCase):
     # --- BİLDİRİM (NOTIFICATION) TESTLERİ ---
 
     def test_notification_templates(self):
+        """Bildirim şablonlarının doğru formatlanıp formatlanmadığını test eder."""
+        ns = NotificationService()
+        
+        # Geçerli şablon testi
+        user = "Test User"
+        res = ns.send_notification(user, "test@mail.com", "WELCOME", type="Gold")
+        self.assertTrue(res)
+        
+        # Geçersiz şablon testi
+        res_fail = ns.send_notification(user, "test@mail.com", "INVALID_TEMPLATE")
+        self.assertFalse(res_fail)
+
+    def test_contact_validation(self):
+        """İletişim bilgisi doğrulama testi."""
+        ns = NotificationService()
+        
+        # Email

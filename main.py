@@ -253,3 +253,54 @@ class MainApp:
                 date = ui.input_box("Tarih")
                 hour = ui.input_box("Saat")
                 m_name = ui.input_box("Üye Adı")
+                self.facility_manager.make_reservation(c_id, date, hour, m_name)
+
+            elif choice == '4':
+                self.facility_manager.show_maintenance_report()
+                input("Devam...")
+                
+            elif choice == '5':
+                item_id = ui.input_box("ID")
+                status = ui.input_box("Yeni Durum")
+                self.facility_manager.update_item(item_id, status=status)
+
+            elif choice == '9':
+                break
+
+    def handle_finance_operations(self):
+        while True:
+            ui.print_header(MENU_FINANCE_TITLE)
+            ui.print_menu_item("1", "Gelir Ekle")
+            ui.print_menu_item("2", "Gider Ekle")
+            ui.print_menu_item("3", "İşlemleri Listele")
+            ui.print_menu_item("4", "Bilanço Raporu")
+            ui.print_menu_item("5", "İşlem Sil")
+            ui.print_menu_item("6", "HTML Rapor")
+            ui.print_menu_item("9", "Geri Dön")
+            
+            choice = ui.input_box("Seçim")
+            
+            if choice == '1':
+                cat = ui.input_box("Kategori")
+                amt = ui.input_box("Tutar")
+                desc = ui.input_box("Açıklama")
+                self.finance_manager.add_item(type="GELİR", category=cat, amount=amt, description=desc)
+            
+            elif choice == '2':
+                cat = ui.input_box("Kategori")
+                amt = ui.input_box("Tutar")
+                desc = ui.input_box("Açıklama")
+                self.finance_manager.add_item(type="GİDER", category=cat, amount=amt, description=desc)
+
+            elif choice == '3':
+                trans = self.finance_manager.transactions
+                headers = ["Tarih", "Tip", "Kategori", "Tutar"]
+                rows = [[t.date, t.t_type, t.category, t.amount] for t in trans]
+                ui.print_table(headers, rows)
+                input("Devam...")
+            
+            elif choice == '4':
+                self.finance_manager.generate_general_report()
+                input("Devam...")
+            
+            elif choice == '5':

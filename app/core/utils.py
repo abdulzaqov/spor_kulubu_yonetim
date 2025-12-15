@@ -262,3 +262,55 @@ class DataValidator:
         if not email or len(email) < 5:
             return False
         
+        # Basit email regex pattern
+        pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+        return bool(re.match(pattern, email))
+    
+    @staticmethod
+    def validate_phone(phone: str, min_length: int = 10, max_length: int = 15) -> bool:
+        """
+        Telefon numarasının geçerliliğini kontrol eder.
+        
+        Args:
+            phone: Kontrol edilecek telefon numarası.
+            min_length: Minimum uzunluk.
+            max_length: Maksimum uzunluk.
+            
+        Returns:
+            bool: Geçerliyse True, değilse False.
+        """
+        if not phone:
+            return False
+        
+        # Sadece rakam kontrolü
+        cleaned = re.sub(r'[\s\-\(\)]', '', phone)
+        if not cleaned.isdigit():
+            return False
+        
+        return min_length <= len(cleaned) <= max_length
+    
+    @staticmethod
+    def validate_tc_number(tc_no: str) -> bool:
+        """
+        TC Kimlik Numarası validasyonu (Basit kontrol).
+        
+        Args:
+            tc_no: Kontrol edilecek TC numarası.
+            
+        Returns:
+            bool: Geçerliyse True, değilse False.
+        """
+        if not tc_no or len(tc_no) != 11:
+            return False
+        
+        if not tc_no.isdigit():
+            return False
+        
+        # İlk hane 0 olamaz
+        if tc_no[0] == '0':
+            return False
+        
+        # Basit algoritma kontrolü (İlk 10 hanenin toplamının mod 10'u 11. hane olmalı)
+        try:
+            first_10_sum = sum(int(tc_no[i]) for i in range(10))
+            last_digit = int(tc_no[10])

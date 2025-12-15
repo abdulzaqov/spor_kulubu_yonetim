@@ -83,3 +83,20 @@ class BaseManager(ABC):
                     th {{ background-color: #4CAF50; color: white; }}
                     tr:nth-child(even) {{ background-color: #f2f2f2; }}
                 </style>
+            </head>
+            <body>
+                <h1>{filename_prefix} Raporu</h1>
+                <p>Oluşturulma Tarihi: {self.get_current_timestamp_str()}</p>
+                <table>
+            """
+            
+            if len(data_list) > 0:
+                html_content += "<thead><tr>"
+                headers = data_list[0].keys()
+                for h in headers:
+                    html_content += f"<th>{str(h).upper()}</th>"
+                html_content += "</tr></thead>"
+
+            html_content += "<tbody>"
+            for item in data_list:
+                html_content += "<tr>"

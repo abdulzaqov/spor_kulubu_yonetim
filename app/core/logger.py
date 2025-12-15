@@ -55,3 +55,14 @@ class Logger:
             print(f"[LOGGER HATASI] Dosyaya yazılamadı: {e}")
 
     def log_info(self, message, module="GENERAL"):
+        self._write_to_file(self.LEVEL_INFO, message, module)
+
+    def log_warning(self, message, module="GENERAL"):
+        print(f"[UYARI] {message}")
+        self._write_to_file(self.LEVEL_WARNING, message, module)
+
+    def log_error(self, message, module="GENERAL"):
+        self._write_to_file(self.LEVEL_ERROR, message, module)
+
+    def log_transaction(self, user, action, amount, currency="TL"):
+        msg = f"İŞLEM: {user} -> {action} -> {amount} {currency}"

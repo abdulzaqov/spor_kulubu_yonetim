@@ -35,3 +35,10 @@ class TestValidations(unittest.TestCase):
         
         # Geçersiz
         self.assertFalse(Staff.validate_phone_number("123")) # Çok kısa
+        self.assertFalse(Staff.validate_phone_number("abcdefghij")) # Rakam değil
+
+    def test_amount_validation(self):
+        """Transaction sınıfındaki tutar doğrulama testleri."""
+        self.assertTrue(Transaction.validate_amount(100))
+        self.assertTrue(Transaction.validate_amount("50.50"))
+        

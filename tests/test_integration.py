@@ -38,3 +38,11 @@ class TestIntegration(unittest.TestCase):
         1. Üye ekle.
         2. Üyeden aidat al (Finans'a işle).
         3. Raporları kontrol et.
+        """
+        
+        # 1. Üye Ekle
+        self.mm.add_item(
+            name="Test", surname="Scenario", phone="5550000000",
+            email="test@sc.com", birth_year="2000", weight="70",
+            height="175", membership_type="Gold"
+        )

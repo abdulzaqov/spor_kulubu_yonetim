@@ -89,3 +89,21 @@ class BackupService:
         for i, bk in enumerate(backups):
             print(f"{i+1}. {bk}")
         print("-" * 30)
+        return backups
+
+    def restore_backup(self, backup_name):
+        """Belirtilen yedeği geri yükler."""
+        source_path = os.path.join(self.backup_dir, backup_name)
+        
+        if not os.path.exists(source_path):
+            print("[HATA] Yedek dosyası bulunamadı.")
+            return False
+
+        print(f"\n[UYARI] '{backup_name}' yedeği geri yüklenecek.")
+        print("Mevcut veriler silinecektir! Emin misiniz?")
+        confirm = input("Onay (EVET yazın): ")
+        
+        if confirm != "EVET":
+            print("İşlem iptal edildi.")
+            return False
+
