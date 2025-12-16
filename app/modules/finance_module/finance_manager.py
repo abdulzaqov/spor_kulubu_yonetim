@@ -133,3 +133,26 @@ class FinanceManager(BaseManager):
 
         Bu metot, kayıtlı tüm işlemleri tarayarak şunları hesaplar:
         1. Toplam Gelirler (Aidatlar, Satışlar vb.)
+        2. Toplam Giderler (Maaşlar, Faturalar vb.)
+        3. Net Bakiye (Gelir - Gider)
+        4. Kâr/Zarar Durumu
+
+        Ayrıca harcamaların ve gelirlerin kategori bazlı dağılımını (Breakdown)
+        çıkararak yöneticinin hangi kaleme ne kadar harcama yapıldığını görmesini sağlar.
+
+        Returns:
+            None: Rapor formatlı bir şekilde ekrana basılır.
+        """
+        
+        total_income = 0.0
+        total_expense = 0.0
+        income_cats = {}
+        expense_cats = {}
+
+        for t in self.transactions:
+            if t.t_type == "GELİR":
+                total_income += t.amount
+                income_cats[t.category] = income_cats.get(t.category, 0) + t.amount
+            else:
+                total_expense += t.amount
+                expense_cats[t.category] = expense_cats.get(t.category, 0) + t.amount

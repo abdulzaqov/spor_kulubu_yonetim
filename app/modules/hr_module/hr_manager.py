@@ -135,3 +135,26 @@ class HRManager(BaseManager):
         else:
             self.show_error_message("Personel bulunamadı.")
 
+    def list_items(self):
+        print(f"\n{'ID':<10} {'AD SOYAD':<25} {'GÖREV':<15} {'MAAŞ (BRÜT)':<15}")
+        print("-" * 70)
+        for s in self.staff_list:
+            print(f"{s.staff_id:<10} {s.full_name:<25} {s.role:<15} {s._base_salary:<15}")
+        print("-" * 70)
+        print(f"Toplam Personel: {len(self.staff_list)}")
+
+    def update_item(self, item_id, **kwargs):
+        pass
+
+    def payroll_report(self):
+        """
+        Tüm personelin aylık maaş bordrosunu hesaplar ve raporlar.
+
+        Bu metot, 'Polymorphism' (Çok Biçimlilik) ilkesinin en net görüldüğü yerdir.
+        Listedeki her bir personel nesnesi (Trainer veya OfficeStaff) için,
+        o sınıfın kendine ait 'calculate_total_salary()' metodu çağrılır.
+        
+        - Antrenörler için: Taban Maaş + (Ders Sayısı * Ders Ücreti) - Vergi
+        - Ofis Personeli için: Taban Maaş + (Mesai Saati * Mesai Ücreti) - Vergi
+        
+        Sonuçlar konsola detaylı bir tablo olarak basılır ve toplam şirket maliyeti hesaplanır.

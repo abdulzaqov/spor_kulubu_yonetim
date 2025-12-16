@@ -109,3 +109,22 @@ class UIManager:
         if not rows:
             print(f"{self.WARNING}[TABLO] Gösterilecek veri yok.{self.ENDC}")
             return
+
+        col_widths = [len(str(h)) for h in headers]
+        for row in rows:
+            for i, val in enumerate(row):
+                if len(str(val)) > col_widths[i]:
+                    col_widths[i] = len(str(val))
+        
+        col_widths = [w + 2 for w in col_widths]
+        separator = "+" + "+".join(["-" * w for w in col_widths]) + "+"
+        
+        print(separator)
+        header_row = "|"
+        for i, h in enumerate(headers):
+            header_row += f" {str(h).upper():<{col_widths[i]-1}}|"
+        print(header_row)
+        print(separator)
+        
+        for row in rows:
+            row_str = "|"

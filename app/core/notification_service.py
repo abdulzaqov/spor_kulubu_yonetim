@@ -148,3 +148,28 @@ class NotificationService:
         return [
             {
                 "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "recipient": "test@example.com",
+                "template": "WELCOME",
+                "status": "sent"
+            }
+        ]
+    
+    def validate_template_parameters(self, template_key: str, provided_params: Dict) -> Tuple[bool, List[str]]:
+        """
+        Şablon parametrelerinin eksiksiz olup olmadığını kontrol eder.
+        
+        Args:
+            template_key: Şablon anahtarı.
+            provided_params: Sağlanan parametreler.
+            
+        Returns:
+            tuple: (Geçerli mi, Eksik parametreler listesi)
+        """
+        if template_key not in self.TEMPLATES:
+            return False, ["Geçersiz şablon anahtarı"]
+        
+        template = self.TEMPLATES[template_key]
+        required_params = re.findall(r'\{(\w+)\}', template)
+        missing = [p for p in required_params if p not in provided_params]
+        
+        return len(missing) == 0, missing

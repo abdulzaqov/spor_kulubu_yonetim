@@ -135,3 +135,26 @@ class OfficeStaff(Staff):
         self.overtime_hours = int(overtime_hours)
         self.overtime_rate = 200
 
+    @staticmethod
+    def check_max_overtime(hours):
+        return hours <= 50
+
+    @classmethod
+    def get_department_info(cls):
+        return "Ofis personeli idari işlerden sorumludur."
+
+    @property
+    def overtime_hours(self):
+        return self._overtime_hours
+
+    @overtime_hours.setter
+    def overtime_hours(self, value):
+        print(f"[İK] Mesai saati işleniyor: {value}")
+        try:
+            val = int(value)
+            if val < 0:
+                print("[HATA] Mesai saati negatif olamaz.")
+                return 
+            
+            if not self.check_max_overtime(val):
+                print(f"[YASAL UYARI] {ERR_STAFF_OVERTIME_LIMIT}")

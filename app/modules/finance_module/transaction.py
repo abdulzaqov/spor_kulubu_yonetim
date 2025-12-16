@@ -98,3 +98,20 @@ class Transaction:
                 print(f"[GÜVENLİK BLOK] Yasaklı kelime tespit edildi: {word}")
                 raise ValueError("Açıklama uygunsuz kelimeler içeriyor.")
         
+        if len(text) > 200:
+            print("[UYARI] Açıklama çok uzun, kısaltılıyor.")
+            text = text[:200]
+            
+        self._description = text
+        print("[BAŞARILI] Açıklama temiz ve kaydedildi.")
+
+    @property
+    def date(self):
+        return self._date
+
+    def to_dict(self):
+        return {
+            "id": self._t_id,
+            "type": self._t_type,
+            "category": self._category,
+            "amount": self._amount,
