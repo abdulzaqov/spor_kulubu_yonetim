@@ -197,3 +197,31 @@ class TimeConflictException(BusinessRuleException):
     """
     def __init__(self, conflicting_time, entity_name="işlem"):
         message = f"{entity_name.capitalize()} için zaman çakışması: {conflicting_time}"
+        super().__init__(message, rule_name="time_conflict")
+        self.conflicting_time = conflicting_time
+
+# --- SİSTEM DURUMU HATALARI ---
+
+class SystemMaintenanceException(SKYSBaseException):
+    """
+    Sistem bakımda olduğunda fırlatılır.
+    """
+    def __init__(self, maintenance_end_time=None):
+        if maintenance_end_time:
+            message = f"Sistem bakımda. Tahmini bitiş: {maintenance_end_time}"
+        else:
+            message = "Sistem şu anda bakımda. Lütfen daha sonra tekrar deneyin."
+        super().__init__(message)
+        self.maintenance_end_time = maintenance_end_time
+
+class ServiceUnavailableException(SKYSBaseException):
+    """
+    Servis geçici olarak kullanılamıyorsa fırlatılır.
+    """
+    def __init__(self, service_name="Servis", retry_after=None):
+        message = f"{service_name} şu anda kullanılamıyor."
+        if retry_after:
+            message += f" Lütfen {retry_after} sonra tekrar deneyin."
+        super().__init__(message)
+        self.service_name = service_name
+        self.retry_after = retry_after

@@ -234,3 +234,36 @@ class Member:
             "birth_year": self._birth_year,
             "weight": self._weight,
             "height": self._height,
+            "membership_type": self._membership_type,
+            "registration_date": self._registration_date
+        }
+
+    @staticmethod
+    def from_dict(data):
+        obj = Member(
+            member_id=data.get("id"),
+            name=data.get("name"),
+            surname=data.get("surname"),
+            phone=data.get("phone"),
+            email=data.get("email"),
+            birth_year=data.get("birth_year"),
+            weight=data.get("weight"),
+            height=data.get("height"),
+            membership_type=data.get("membership_type")
+        )
+        if "registration_date" in data:
+            obj._registration_date = data["registration_date"]
+        return obj
+    
+    def __str__(self):
+        # String temsili
+        return (f"Üye Kartı:\n"
+                f" - ID: {self.member_id}\n"
+                f" - İsim: {self.get_full_name()}\n"
+                f" - Tip: {self.membership_type}")
+
+    def __repr__(self):
+        # Teknik string temsili
+        return (f"<Member(id='{self.member_id}', "
+                f"name='{self.name}', "
+                f"email='{self.email}')>")

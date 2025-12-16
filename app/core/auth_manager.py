@@ -196,3 +196,31 @@ class AuthManager:
         if new_pass != confirm_pass:
             print("[HATA] Yeni şifreler eşleşmiyor.")
             return
+            
+        if len(new_pass) < self.MIN_PASSWORD_LENGTH:
+            print(f"[HATA] Şifre çok kısa (Min: {self.MIN_PASSWORD_LENGTH}).")
+            return
+
+        # Güncelleme
+        self._current_user["password_hash"] = self.hash_password(new_pass)
+        
+        # Listeyi güncelle (referans üzerinden çalıştığı için _users da güncellenir ama save lazım)
+        self._save_users()
+        print("[BAŞARILI] Şifreniz güncellendi.")
+        system_logger.log_info(f"Şifre değişikliği: {self._current_user['username']}", "AUTH")
+
+    def _find_user(self, username):
+        for user in self._users:
+            if user["username"] == username:
+                return user
+        return None
+
+    def _update_last_login(self, user_record):
+        user_record["last_login"] = datetime.datetime.now().strftime(DATETIME_FMT)
+        self._save_users()
+
+# Test Bloğu
+if __name__ == "__main__":
+    am = AuthManager()
+    # Varsayılan şifre: admin
+    am.login()

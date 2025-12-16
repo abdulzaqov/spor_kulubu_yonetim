@@ -77,3 +77,14 @@ class DataManager:
             with open(file_path, 'w', encoding='utf-8') as file:
                 # JSON verisini dosyaya yaz (indent=4 okunabilirlik sağlar)
                 json.dump(data, file, ensure_ascii=False, indent=4)
+                
+            # Başarılı kayıt durumunda true dönülebilir veya log basılabilir
+            # print(f"[BAŞARILI] Veriler '{filename}' dosyasına kaydedildi.")
+            return True
+            
+        except PermissionError:
+            print(f"[HATA] '{filename}' dosyasına yazma izni yok.")
+            return False
+        except Exception as e:
+            print(f"[KRİTİK HATA] Veri kaydedilirken hata oluştu: {e}")
+            return False

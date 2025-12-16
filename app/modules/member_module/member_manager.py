@@ -264,3 +264,41 @@ class MemberManager(BaseManager):
         elif 25.0 <= bmi < 29.9: return "Fazla Kilolu"
         elif 30.0 <= bmi < 34.9: return "Obez (Tip 1)"
         else: return "Aşırı Obez (Tip 2)"
+
+    @staticmethod
+    def _calculate_ideal_weight(height):
+        # İdeal kilo aralığını hesapla
+        base = height - 100
+        min_w = base * 0.9
+        max_w = base * 1.1
+        return f"{min_w:.1f} - {max_w:.1f}"
+
+    def _print_bmi_advice(self, status):
+        # BMI'ye göre tavsiye ver
+        if status == "Zayıf":
+            print("TAVSİYE: Kalori alımını artırmalısınız.")
+            print("- Günde 5-6 öğün beslenin.")
+            print("- Karbonhidrat ve protein ağırlıklı diyet uygulayın.")
+        elif status == "Normal":
+            print("TAVSİYE: Formunuzu korumaya devam edin.")
+            print("- Dengeli beslenme ve düzenli uyku.")
+            print("- Haftada 3 gün spor.")
+        elif status == "Fazla Kilolu":
+            print("TAVSİYE: Kalori açığı oluşturmalısınız.")
+            print("- Şeker ve hamur işinden uzak durun.")
+            print("- Kardiyo antrenmanlarına ağırlık verin.")
+        else:
+            print("TAVSİYE: Mutlaka profesyonel destek alın.")
+            print("- Doktor kontrolünde diyet yapın.")
+            print("- Eklemleri zorlamayan yürüyüşler yapın.")
+
+    def _get_daily_workout(self, day, p_type):
+        # Günlük antrenman programını döndür
+        if day == "Pazar": return "Dinlenme"
+        
+        if p_type == "Fat Burn":
+            return "45dk Tempolu Yürüyüş + 20dk Bisiklet" if day in ["Pazartesi", "Çarşamba", "Cuma"] else "30dk Yüzme"
+        elif p_type == "Hypertrophy":
+            return "Ağırlık Antrenmanı (Bölgesel)" if day != "Cumartesi" else "Kardiyo"
+        else:
+            return "Genel Fitness + Esneme"
