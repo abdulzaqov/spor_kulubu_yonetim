@@ -100,3 +100,20 @@ class BaseManager(ABC):
             html_content += "<tbody>"
             for item in data_list:
                 html_content += "<tr>"
+                for key, val in item.items():
+                    html_content += f"<td>{val}</td>"
+                html_content += "</tr>"
+            html_content += "</tbody>"
+            
+            html_content += """
+                </table>
+                <p>Spor Kulübü Yönetim Sistemi/p>
+            </body>
+            </html>
+            """
+            
+            with open(filepath, "w", encoding="utf-8") as f:
+                f.write(html_content)
+                
+            self.show_success_message(f"Rapor oluşturuldu: {filepath}")
+            system_logger.log_info("HTML raporu başarıyla kaydedildi.", self.get_module_name())

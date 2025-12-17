@@ -42,3 +42,10 @@ class TestValidations(unittest.TestCase):
         self.assertTrue(Transaction.validate_amount(100))
         self.assertTrue(Transaction.validate_amount("50.50"))
         
+        self.assertFalse(Transaction.validate_amount(0))
+        self.assertFalse(Transaction.validate_amount(-50))
+        self.assertFalse(Transaction.validate_amount("abc"))
+
+    def test_date_validation(self):
+        """FacilityManager sınıfındaki tarih doğrulama testleri."""
+        self.assertTrue(FacilityManager.validate_date_string("2025-01-01"))

@@ -66,3 +66,14 @@ class Logger:
 
     def log_transaction(self, user, action, amount, currency="TL"):
         msg = f"İŞLEM: {user} -> {action} -> {amount} {currency}"
+        self._write_to_file("FINANCE", msg, module="FINANCE")
+        
+    def read_logs(self, limit=10):
+        filename = self.get_log_filename()
+        filepath = os.path.join(self.log_dir, filename)
+        
+        if not os.path.exists(filepath):
+            print("Bugüne ait log kaydı bulunamadı.")
+            return
+
+        print(f"\n--- SON {limit} LOG KAYDI ---")

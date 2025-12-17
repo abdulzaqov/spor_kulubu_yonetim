@@ -304,3 +304,54 @@ class MainApp:
                 input("Devam...")
             
             elif choice == '5':
+                t_id = ui.input_box("Silinecek ID")
+                self.finance_manager.remove_item(t_id)
+
+            elif choice == '6':
+                data = [t.to_dict() for t in self.finance_manager.transactions]
+                self.finance_manager.export_to_html(data, "Finans_Dokumu")
+
+            elif choice == '9':
+                break
+
+    def handle_system_operations(self):
+        while True:
+            ui.print_header(MENU_SYSTEM_TITLE)
+            ui.print_menu_item("1", "Yedek Al")
+            ui.print_menu_item("2", "Yedek Geri Yükle")
+            ui.print_menu_item("3", "Hoşgeldin Mesajı Gönder")
+            ui.print_menu_item("4", "Logları İzle")
+            ui.print_menu_item("9", "Geri Dön")
+            
+            choice = ui.input_box("Seçim")
+            
+            if choice == '1':
+                self._backup_service.create_backup()
+                input("Devam...")
+            
+            elif choice == '2':
+                backups = self._backup_service.list_backups()
+                if backups:
+                    sel = ui.input_box("Yedek İsmi")
+                    if sel:
+                        self._backup_service.restore_backup(sel)
+                input("Devam...")
+            
+            elif choice == '3':
+                members = self.member_manager.members
+                print(f"Toplam {len(members)} üyeye mesaj gidecek.")
+                if input("Onay (E/H)? ").upper() == 'E':
+                    for m in members:
+                        self._notification_service.send_notification(
+                            m.get_full_name(), m.email, "WELCOME", type=m.membership_type
+                        )
+                input("Devam...")
+            
+            elif choice == '4':
+                from app.core.logger import system_logger
+                system_logger.read_logs()
+                input("Devam...")
+
+            elif choice == '9':
+                break
+

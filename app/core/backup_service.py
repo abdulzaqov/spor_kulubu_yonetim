@@ -107,3 +107,21 @@ class BackupService:
             print("İşlem iptal edildi.")
             return False
 
+        try:
+            # Mevcut veriyi sil
+            if os.path.exists(self.data_dir):
+                shutil.rmtree(self.data_dir)
+            
+            # Yedeği kopyala
+            shutil.copytree(source_path, self.data_dir)
+            
+            print(f"[BAŞARILI] {MSG_SUCCESS_RESTORE}")
+            system_logger.log_warning(f"Sistem geri yüklendi: {backup_name}", "BACKUP")
+            return True
+            
+        except Exception as e:
+            print(f"[KRİTİK HATA] Geri yükleme başarısız: {e}")
+            system_logger.log_error(f"Restore hatası: {e}", "BACKUP")
+            return False
+
+    def _cleanup_old_backups(self):

@@ -103,3 +103,21 @@ class TestAdvancedFeatures(unittest.TestCase):
         ns = NotificationService()
         
         # Email
+        self.assertTrue(ns.validate_contact("a@b.com", "EMAIL"))
+        self.assertFalse(ns.validate_contact("ab.com", "EMAIL"))
+        
+        # SMS
+        self.assertTrue(ns.validate_contact("5551234567", "SMS"))
+        self.assertFalse(ns.validate_contact("123", "SMS")) # Kısa
+
+    # --- ANALİZ (ANALYTICS) TESTLERİ ---
+
+    def test_growth_calculation(self):
+        """Büyüme oranı hesaplama formülünü test eder."""
+        am = AnalyticsManager()
+        
+        # 100 -> 150 = %50 Artış
+        growth = am.calculate_growth(150, 100)
+        self.assertEqual(growth, 50.0)
+        
+        # 100 -> 50 = %50 Azalış (-50)

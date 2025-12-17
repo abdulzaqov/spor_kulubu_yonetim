@@ -46,3 +46,11 @@ class TestIntegration(unittest.TestCase):
             email="test@sc.com", birth_year="2000", weight="70",
             height="175", membership_type="Gold"
         )
+        self.assertEqual(len(self.mm.members), 1)
+        
+        # 2. Aidat Al
+        self.fm.add_item(
+            type="GELİR", category="Aidat", amount="1000", 
+            description="Test Üyesi Aidatı"
+        )
+        self.assertEqual(len(self.fm.transactions), 1)

@@ -314,3 +314,56 @@ class DataValidator:
         try:
             first_10_sum = sum(int(tc_no[i]) for i in range(10))
             last_digit = int(tc_no[10])
+            return (first_10_sum % 10) == last_digit
+        except (ValueError, IndexError):
+            return False
+    
+    @staticmethod
+    def validate_range(value: float, min_val: float, max_val: float) -> bool:
+        """
+        Değerin belirtilen aralıkta olup olmadığını kontrol eder.
+        
+        Args:
+            value: Kontrol edilecek değer.
+            min_val: Minimum değer.
+            max_val: Maksimum değer.
+            
+        Returns:
+            bool: Aralıktaysa True, değilse False.
+        """
+        try:
+            num_value = float(value)
+            return min_val <= num_value <= max_val
+        except (ValueError, TypeError):
+            return False
+
+
+class FileHelper:
+    """
+    Dosya işlemleri için yardımcı metotlar.
+    """
+    
+    @staticmethod
+    def get_file_size_mb(file_path: str) -> float:
+        """
+        Dosya boyutunu megabayt cinsinden döndürür.
+        
+        Args:
+            file_path: Dosya yolu.
+            
+        Returns:
+            float: Dosya boyutu (MB).
+        """
+        import os
+        try:
+            size_bytes = os.path.getsize(file_path)
+            return size_bytes / (1024 * 1024)  # MB'a çevir
+        except (OSError, FileNotFoundError):
+            return 0.0
+    
+    @staticmethod
+    def ensure_directory_exists(dir_path: str) -> bool:
+        """
+        Klasörün var olduğundan emin olur, yoksa oluşturur.
+        
+        Args:

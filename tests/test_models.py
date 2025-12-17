@@ -37,3 +37,9 @@ class TestModels(unittest.TestCase):
         salary = t.calculate_total_salary()
         self.assertAlmostEqual(salary, 17601.6, places=1)
 
+    def test_office_staff_salary(self):
+        """Ofis personeli maaş hesaplama testi."""
+        # 17002 Taban maaş, 10 saat mesai
+        o = OfficeStaff("2", "Office", "Y", "5551112233", 17002, 10)
+        
+        # Beklenen: (17002 + (10 * 200 * 1.5)) * 0.85 (Vergi sonrası)

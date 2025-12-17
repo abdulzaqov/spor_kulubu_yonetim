@@ -97,3 +97,19 @@ ERR_MEMBER_NAME_TOO_SHORT = "Girilen isim çok kısa. En az 2 karakter olmalıd�
 ERR_MEMBER_SURNAME_EMPTY = "Soyisim alanı zorunludur."
 ERR_MEMBER_PHONE_DIGIT = "Telefon numarası sadece rakamlardan oluşmalıdır."
 ERR_MEMBER_PHONE_LEN = "Telefon numarası eksik veya hatalı (10 hane kuralı)."
+ERR_MEMBER_EMAIL_FORMAT = "Girilen e-posta adresi geçerli formatta değil (örn: ornek@mail.com)."
+ERR_MEMBER_WEIGHT_RANGE = "Kilo değeri mantıksal sınırlar (0-300 kg) dışında."
+ERR_MEMBER_HEIGHT_RANGE = "Boy değeri mantıksal sınırlar (50-250 cm) dışında."
+ERR_MEMBER_NOT_FOUND = "Sistemde bu ID numarasına sahip bir üye kaydı bulunamadı."
+
+ERR_STAFF_SALARY_NEGATIVE = "Maaş girişi negatif olamaz."
+ERR_STAFF_SALARY_MIN = "Girilen maaş yasal asgari ücret sınırının altındadır."
+ERR_STAFF_OVERTIME_LIMIT = "Yasal mesai sınırı aşıldı. Personel dinlendirilmeli."
+
+ERR_FACILITY_DATE_FORMAT = "Tarih formatı hatalı. Beklenen format: YYYY-AA-GG."
+ERR_FACILITY_CLOSED = "Tesisimiz belirtilen saatlerde hizmet vermemektedir."
+ERR_FACILITY_MAINTENANCE = "Seçilen saha şu anda bakımda olduğu için işlem yapılamaz."
+ERR_FACILITY_CONFLICT = "Seçilen saatte saha dolu. Lütfen başka bir saat seçiniz."
+
+ERR_FINANCE_NEGATIVE = "Finansal işlem tutarı pozitif olmalıdır."
+ERR_FINANCE_CATEGORY = "Kategori ismi çok kısa veya geçersiz."
