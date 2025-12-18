@@ -115,3 +115,19 @@ class Transaction:
             "type": self._t_type,
             "category": self._category,
             "amount": self._amount,
+            "description": self._description,
+            "date": self._date
+        }
+
+    @staticmethod
+    def from_dict(data):
+        obj = Transaction(
+            data["id"], 
+            data["type"], 
+            data["category"], 
+            data["amount"], 
+            data.get("description", "")
+        )
+        if "date" in data:
+            obj._date = data["date"]
+        return obj

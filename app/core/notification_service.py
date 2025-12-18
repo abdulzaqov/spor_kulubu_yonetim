@@ -173,3 +173,28 @@ class NotificationService:
         missing = [p for p in required_params if p not in provided_params]
         
         return len(missing) == 0, missing
+    
+    def get_statistics(self) -> Dict[str, Any]:
+        """
+        Bildirim servisi istatistiklerini döndürür.
+        
+        Returns:
+            Dict: İstatistik verileri.
+        """
+        return {
+            "total_sent": self._sent_count,
+            "available_templates": len(self.TEMPLATES),
+            "supported_channels": self.get_supported_channels()
+        }
+
+# Test
+if __name__ == "__main__":
+    ns = NotificationService()
+    ns.send_notification("Ahmet Yılmaz", "ahmet@mail.com", "WELCOME", type="Gold")
+    
+    # Yeni özellikler testi
+    is_valid, missing = ns.validate_template_parameters("WELCOME", {"name": "Test", "type": "Gold"})
+    print(f"Şablon geçerliliği: {is_valid}, Eksik: {missing}")
+    
+    stats = ns.get_statistics()
+    print(f"İstatistikler: {stats}")

@@ -158,3 +158,25 @@ class OfficeStaff(Staff):
             
             if not self.check_max_overtime(val):
                 print(f"[YASAL UYARI] {ERR_STAFF_OVERTIME_LIMIT}")
+                print("[BİLGİ] Personel dinlendirilmeli.")
+            
+            self._overtime_hours = val
+            print("[BAŞARILI] Mesai çizelgesi güncellendi.")
+        except ValueError:
+            print("[HATA] Mesai saati tam sayı olmalı.")
+
+    def calculate_total_salary(self):
+        overtime_pay = self.overtime_hours * self.overtime_rate * self.OVERTIME_MULTIPLIER
+        total = self._base_salary + overtime_pay
+        tax = total * 0.15 
+        return total - tax
+
+def create_staff_from_dict(data):
+    if data["type"] == "Trainer":
+        obj = Trainer(data["id"], data["name"], data["surname"], data["phone"], data["base_salary"])
+    else:
+        obj = OfficeStaff(data["id"], data["name"], data["surname"], data["phone"], data["base_salary"])
+    
+    if "hiring_date" in data:
+        obj._hiring_date = data["hiring_date"]
+    return obj

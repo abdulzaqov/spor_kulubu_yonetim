@@ -156,3 +156,25 @@ class FinanceManager(BaseManager):
             else:
                 total_expense += t.amount
                 expense_cats[t.category] = expense_cats.get(t.category, 0) + t.amount
+
+        net_balance = total_income - total_expense
+        
+        print("\n" + "="*50)
+        print(f"          {REPORT_HEADER_FINANCE}")
+        print("="*50)
+        print(f"TOPLAM GELİR   : {self.format_currency(total_income)}")
+        print(f"TOPLAM GİDER   : {self.format_currency(total_expense)}")
+        print("-" * 50)
+        
+        status = "KÂRDA" if net_balance >= 0 else "ZARARDA"
+        print(f"NET BAKİYE     : {self.format_currency(net_balance)} ({status})")
+        print("="*50)
+        
+        print("\n--- GELİR DAĞILIMI ---")
+        for cat, val in income_cats.items():
+            print(f" > {cat:<20}: {self.format_currency(val)}")
+
+        print("\n--- GİDER DAĞILIMI ---")
+        for cat, val in expense_cats.items():
+            print(f" > {cat:<20}: {self.format_currency(val)}")
+        print("\n")

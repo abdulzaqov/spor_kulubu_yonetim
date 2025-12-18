@@ -128,3 +128,21 @@ class UIManager:
         
         for row in rows:
             row_str = "|"
+            for i, val in enumerate(row):
+                row_str += f" {str(val):<{col_widths[i]-1}}|"
+            print(row_str)
+        print(separator)
+
+    def print_success(self, message):
+        print(f"\n{self.OKGREEN}[BAŞARILI] {message}{self.ENDC}")
+
+    def print_error(self, message):
+        print(f"\n{self.FAIL}[HATA] {message}{self.ENDC}")
+
+    def print_warning(self, message):
+        print(f"\n{self.WARNING}[UYARI] {message}{self.ENDC}")
+
+    def input_box(self, prompt_text):
+        return input(f"{self.OKBLUE}{prompt_text}: {self.ENDC}")
+
+ui = UIManager()

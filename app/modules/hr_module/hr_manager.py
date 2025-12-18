@@ -158,3 +158,25 @@ class HRManager(BaseManager):
         - Ofis Personeli için: Taban Maaş + (Mesai Saati * Mesai Ücreti) - Vergi
         
         Sonuçlar konsola detaylı bir tablo olarak basılır ve toplam şirket maliyeti hesaplanır.
+
+        Returns:
+            None: Çıktı direkt konsola verilir.
+        """
+        
+        print("\n" + "$"*40)
+        print("        AYLIK MAAŞ BORDROSU")
+        print("$"*40)
+        
+        total_payout = 0
+        
+        for s in self.staff_list:
+            net_salary = s.calculate_total_salary()
+            total_payout += net_salary
+            
+            print(f"Personel: {s.full_name:<20} | Rol: {s.role}")
+            print(f" -> Brüt Maaş: {s._base_salary:.2f}")
+            print(f" -> Net Ödenecek: {net_salary:.2f} TL")
+            print("-" * 30)
+        
+        print(f"TOPLAM ŞİRKET MALİYETİ: {total_payout:.2f} TL")
+        print("$"*40 + "\n")
