@@ -177,3 +177,28 @@ class Equipment(Resource):
             # Hata fırlatmıyoruz, eski değer kalsın diye pass geçebiliriz 
             # veya varsayılan atayabiliriz.
 
+    def needs_maintenance(self):
+        if self.status in ["Arızalı", "Bakımda"]:
+            return True
+        days = self.calculate_days_since(self._last_maintenance)
+        return days > self.MAINTENANCE_PERIOD_DAYS
+
+    def to_dict(self):
+        data = super().to_dict()
+        data.update({
+            "last_maintenance": self._last_maintenance
+        })
+        return data
+
+def create_resource_from_dict(data):
+    if data["type"] == "SportsCourt":
+        obj = SportsCourt(data["id"], data["name"], data.get("sport_type", ""), data.get("price_per_hour", 0))
+        if "reservations" in data:
+            obj.reservations = data["reservations"]
+    else:
+        obj = Equipment(data["id"], data["name"], data.get("last_maintenance", ""))
+    
+    if "status" in data:
+        obj.status = data["status"]
+    
+    return obj

@@ -176,3 +176,28 @@ class DataSeeder:
             )
             self.generated_count += 1
         print("[SEEDER] Muhasebe kayıtları oluşturuldu.")
+
+    def run(self):
+        print("="*60)
+        print(f"SKYS OTOMATİK VERİ ÜRETİCİSİ - {self.get_seeder_version()}")
+        print("="*60)
+        
+        start_time = time.time()
+        
+        self.seed_members(30)
+        self.seed_staff(10)
+        self.seed_facility()
+        self.seed_finance(50)
+        
+        end_time = time.time()
+        duration = end_time - start_time
+        
+        print("\n" + "="*60)
+        print(f"İŞLEM TAMAMLANDI.")
+        print(f"Toplam Üretilen Kayıt: {self.generated_count}")
+        print(f"Geçen Süre: {duration:.2f} saniye")
+        print("="*60)
+
+if __name__ == "__main__":
+    seeder = DataSeeder()
+    seeder.run()

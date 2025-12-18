@@ -154,3 +154,25 @@ def get_troubleshooting_guide():
     
     3. REZERVASYON YAPAMIYORUM
     - Sahanın 'Aktif' durumda olduğundan emin olun.
+    - Seçilen saatte başka rezervasyon olup olmadığını kontrol edin.
+    - Tarih formatının YYYY-MM-DD olduğundan emin olun.
+    
+    4. RAPOR OLUŞTURULMUYOR
+    - 'reports' klasörünün var olduğundan emin olun.
+    - Yeterli disk alanı olduğunu kontrol edin.
+    - HTML görüntüleyicinizin güncel olduğundan emin olun.
+    
+    5. YEDEKLEME ÇALIŞMIYOR
+    - 'backups' klasörüne yazma izni olduğundan emin olun.
+    - Yeterli disk alanı olduğunu kontrol edin.
+    - Eski yedekleri temizleyin.
+    
+    LOG DOSYALARINI İNCELEME:
+    - Log dosyaları 'logs' klasöründe bulunur.
+    - Format: log_YYYY-MM-DD.txt
+    - Hata mesajlarını aramak için 'ERROR' veya 'HATA' kelimelerini kullanın.
+    
+    DESTEK:
+    - Teknik destek: support@skys.com
+    - Acil durumlar: +90 XXX XXX XX XX
+    """

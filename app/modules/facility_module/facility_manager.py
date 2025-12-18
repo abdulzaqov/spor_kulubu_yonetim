@@ -195,3 +195,31 @@ class FacilityManager(BaseManager):
         
         if is_busy:
             self.show_error_message(f"{ERR_FACILITY_CONFLICT} (Rezervasyon Sahibi: {busy_user})")
+        else:
+            target_court.add_reservation(date, hour, member_name)
+            self._save_resources()
+            self.show_success_message(f"ONAYLANDI: {target_court.name} | {date} {hour}:00 | Üye: {member_name}")
+
+    def show_maintenance_report(self):
+        print("\n" + "="*40)
+        print(REPORT_HEADER_FACILITY)
+        print("="*40)
+        
+        critical_count = 0
+        warning_count = 0
+        
+        for r in self.resources:
+            if isinstance(r, Equipment):
+                if r.status == "Arızalı":
+                    print(f"[KRİTİK] {r.name} ({r.resource_id}) -> Cihaz ARIZALI işaretlenmiş!")
+                    critical_count += 1
+                elif r.needs_maintenance():
+                    print(f"[UYARI]  {r.name} ({r.resource_id}) -> Bakım zamanı gelmiş/geçmiş.")
+                    warning_count += 1
+                    
+        print("-" * 40)
+        if critical_count == 0 and warning_count == 0:
+            print("Mükemmel! Tesis genel durumu %100 operasyonel.")
+        else:
+            print(f"Özet: {critical_count} Kritik Arıza, {warning_count} Bakım Uyarısı.")
+        print("="*40 + "\n")

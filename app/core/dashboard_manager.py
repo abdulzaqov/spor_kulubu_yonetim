@@ -145,3 +145,24 @@ class DashboardManager:
         print()
         
         # 2. Üye Demografisi (Grafiksel Gösterim)
+        demographics = self.analytics.analyze_member_demographics()
+        if demographics:
+            # Yaş Dağılımı (Mavi Grafik)
+            self.draw_bar_chart("Üye Yaş Dağılımı", demographics["age_distribution"], "BLUE")
+            # BMI Dağılımı (Kırmızı Grafik - Sağlık verisi olduğu için dikkat çekici)
+            self.draw_bar_chart("Vücut Kitle İndeksi (BMI)", demographics["bmi_distribution"], "RED")
+        
+        # 3. Finansal Durum (Grafiksel Gösterim)
+        financials = self.analytics.analyze_financial_health()
+        if financials:
+            # Gelirler (Yeşil - Pozitif)
+            self.draw_bar_chart("Gelir Kaynakları", financials["income_breakdown"], "GREEN")
+            # Giderler (Kırmızı - Negatif)
+            self.draw_bar_chart("Gider Kalemleri", financials["expense_breakdown"], "RED")
+            
+        input(f"\n{ui.WARNING}Ana menüye dönmek için Enter'a basın...{ui.ENDC}")
+
+if __name__ == "__main__":
+    db = DashboardManager()
+    test_data = {"Ocak": 100, "Şubat": 150, "Mart": 120, "Nisan": 200}
+    db.draw_bar_chart("Aylık Satışlar (Test)", test_data)

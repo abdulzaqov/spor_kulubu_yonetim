@@ -221,3 +221,34 @@ class AnalyticsManager(BaseManager):
         4. En yüksek gelir kaynağı ve en büyük gider kalemi tespit edilir.
 
         Returns:
+            dict: Finansal analiz detayları.
+                - income_breakdown: Gelir kategorileri ve tutarları.
+                - expense_breakdown: Gider kategorileri ve tutarları.
+                - top_income_source: En çok kazandıran kategori.
+                - major_expense: En çok harcatan kategori.
+        """
+        transactions = self._fm.transactions
+        
+        income_by_category = {}
+        expense_by_category = {}
+        
+        for t in transactions:
+            if t.t_type == "GELİR":
+                if t.category not in income_by_category:
+                    income_by_category[t.category] = 0
+                income_by_category[t.category] += t.amount
+            else:
+                if t.category not in expense_by_category:
+                    expense_by_category[t.category] = 0
+                expense_by_category[t.category] += t.amount
+                
+        # Maksimum değerleri bulma (Analitik Zeka)
+        top_income = max(income_by_category, key=income_by_category.get) if income_by_category else "Yok"
+        top_expense = max(expense_by_category, key=expense_by_category.get) if expense_by_category else "Yok"
+        
+        return {
+            "income_breakdown": income_by_category,
+            "expense_breakdown": expense_by_category,
+            "top_income_source": top_income,
+            "major_expense": top_expense
+        }
