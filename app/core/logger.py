@@ -77,3 +77,14 @@ class Logger:
             return
 
         print(f"\n--- SON {limit} LOG KAYDI ---")
+        try:
+            with open(filepath, "r", encoding="utf-8") as f:
+                lines = f.readlines()
+                last_lines = lines[-limit:]
+                for line in last_lines:
+                    print(line.strip())
+        except Exception:
+            print("Log okuma hatası.")
+        print("-" * 30)
+
+system_logger = Logger()

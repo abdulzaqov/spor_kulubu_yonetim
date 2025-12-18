@@ -54,3 +54,11 @@ class TestIntegration(unittest.TestCase):
             description="Test Üyesi Aidatı"
         )
         self.assertEqual(len(self.fm.transactions), 1)
+        
+        # 3. Kontrol
+        trans = self.fm.transactions[0]
+        self.assertEqual(trans.amount, 1000.0)
+        self.assertEqual(trans.t_type, "GELİR")
+
+if __name__ == '__main__':
+    unittest.main()

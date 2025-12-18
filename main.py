@@ -355,3 +355,54 @@ class MainApp:
             elif choice == '9':
                 break
 
+    def handle_account_settings(self):
+        while True:
+            ui.print_header("HESAP AYARLARI")
+            ui.print_menu_item("1", "Şifre Değiştir")
+            ui.print_menu_item("2", "Yeni Kullanıcı Oluştur (Admin)")
+            ui.print_menu_item("9", "Geri Dön")
+            
+            choice = ui.input_box("Seçim")
+            
+            if choice == '1':
+                self._auth_manager.change_password()
+                input("Devam...")
+            elif choice == '2':
+                user = ui.input_box("Yeni Kullanıcı Adı")
+                pwd = ui.input_box("Yeni Şifre")
+                role = ui.input_box(f"Rol ({ROLE_ADMIN}/{ROLE_USER})")
+                self._auth_manager.register_user("admin", user, pwd, role)
+                input("Devam...")
+            elif choice == '9':
+                break
+
+    def run(self):
+        while True:
+            self.print_main_menu()
+            choice = ui.input_box("Seçiminiz")
+
+            if choice == '1':
+                self.handle_member_operations()
+            elif choice == '2':
+                self.handle_hr_operations()
+            elif choice == '3':
+                self.handle_facility_operations()
+            elif choice == '4':
+                self.handle_finance_operations()
+            elif choice == '5':
+                self.handle_system_operations()
+            elif choice == '6':
+                self.handle_account_settings()
+            elif choice == '7':
+                self._dashboard_manager.show_main_dashboard()
+            elif choice == '0':
+                self._auth_manager.logout()
+                ui.show_loading_bar(MSG_SUCCESS_LOGOUT, 1.0)
+                break
+            else:
+                ui.print_error("Geçersiz seçim!")
+                time.sleep(0.5)
+
+if __name__ == "__main__":
+    app = MainApp()
+    app.run()

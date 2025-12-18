@@ -49,3 +49,10 @@ class TestValidations(unittest.TestCase):
     def test_date_validation(self):
         """FacilityManager sınıfındaki tarih doğrulama testleri."""
         self.assertTrue(FacilityManager.validate_date_string("2025-01-01"))
+        
+        self.assertFalse(FacilityManager.validate_date_string("01-01-2025"))
+        self.assertFalse(FacilityManager.validate_date_string("2025/01/01"))
+        self.assertFalse(FacilityManager.validate_date_string("Bugün"))
+
+if __name__ == '__main__':
+    unittest.main()

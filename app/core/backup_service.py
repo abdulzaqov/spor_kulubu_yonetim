@@ -125,3 +125,21 @@ class BackupService:
             return False
 
     def _cleanup_old_backups(self):
+        """Eski yedekleri siler (Limit aşımında)."""
+        backups = sorted(os.listdir(self.backup_dir), key=lambda x: os.path.getctime(os.path.join(self.backup_dir, x)))
+        
+        while len(backups) > self.get_backup_limit():
+            to_delete = backups.pop(0) # En eskiyi al
+            full_path = os.path.join(self.backup_dir, to_delete)
+            try:
+                shutil.rmtree(full_path)
+                print(f"[SİSTEM] Eski yedek silindi: {to_delete}")
+                system_logger.log_info(f"Otomatik temizlik: {to_delete}", "BACKUP")
+            except Exception as e:
+                print(f"Silme hatası: {e}")
+
+# Test bloğu
+if __name__ == "__main__":
+    bs = BackupService()
+    bs.create_backup()
+    bs.list_backups()

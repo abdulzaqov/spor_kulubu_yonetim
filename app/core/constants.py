@@ -113,3 +113,19 @@ ERR_FACILITY_CONFLICT = "Seçilen saatte saha dolu. Lütfen başka bir saat seç
 
 ERR_FINANCE_NEGATIVE = "Finansal işlem tutarı pozitif olmalıdır."
 ERR_FINANCE_CATEGORY = "Kategori ismi çok kısa veya geçersiz."
+
+# --- UI ETİKETLERİ ---
+LABEL_ID = "Kayıt Numarası (ID)"
+LABEL_NAME = "Adı"
+LABEL_SURNAME = "Soyadı"
+LABEL_PHONE = "Telefon No"
+LABEL_EMAIL = "E-Posta Adresi"
+LABEL_STATUS = "Güncel Durum"
+LABEL_DATE = "İşlem Tarihi"
+LABEL_AMOUNT = "Tutar (TL)"
+
+# --- RAPOR BAŞLIKLARI ---
+REPORT_HEADER_MEMBER = "ÜYE LİSTESİ VE DURUM RAPORU"
+REPORT_HEADER_FINANCE = "GENEL MALİ DURUM VE BİLANÇO"
+REPORT_HEADER_FACILITY = "TESİS ENVANTER VE REZERVASYON DURUMU"
+REPORT_HEADER_HR = "PERSONEL MAAŞ VE PERFORMANS RAPORU"

@@ -43,3 +43,9 @@ class TestModels(unittest.TestCase):
         o = OfficeStaff("2", "Office", "Y", "5551112233", 17002, 10)
         
         # Beklenen: (17002 + (10 * 200 * 1.5)) * 0.85 (Vergi sonrası)
+        # (17002 + 3000) * 0.85 = 20002 * 0.85 = 17001.7
+        salary = o.calculate_total_salary()
+        self.assertAlmostEqual(salary, 17001.7, places=1)
+
+if __name__ == '__main__':
+    unittest.main()

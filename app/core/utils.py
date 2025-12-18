@@ -367,3 +367,55 @@ class FileHelper:
         Klasörün var olduğundan emin olur, yoksa oluşturur.
         
         Args:
+            dir_path: Klasör yolu.
+            
+        Returns:
+            bool: Başarılıysa True, değilse False.
+        """
+        import os
+        try:
+            if not os.path.exists(dir_path):
+                os.makedirs(dir_path)
+            return True
+        except (OSError, PermissionError):
+            return False
+    
+    @staticmethod
+    def get_file_extension(filename: str) -> str:
+        """
+        Dosya uzantısını döndürür.
+        
+        Args:
+            filename: Dosya adı.
+            
+        Returns:
+            str: Dosya uzantısı (nokta dahil).
+        """
+        if '.' not in filename:
+            return ""
+        return '.' + filename.split('.')[-1].lower()
+
+
+# Test fonksiyonları
+if __name__ == "__main__":
+    # StringValidator testleri
+    print("StringValidator Testleri:")
+    print(f"Geçerli isim: {StringValidator.is_valid_turkish_name('Ahmet Yılmaz')}")
+    print(f"Geçersiz isim: {StringValidator.is_valid_turkish_name('Ahmet123')}")
+    
+    # DateHelper testleri
+    print("\nDateHelper Testleri:")
+    today = datetime.datetime.now()
+    print(f"Bugünün tarihi: {DateHelper.format_date(today)}")
+    print(f"Yaş hesaplama: {DateHelper.calculate_age(1990)}")
+    
+    # NumberFormatter testleri
+    print("\nNumberFormatter Testleri:")
+    print(f"Para formatı: {NumberFormatter.format_currency(1234.56)}")
+    print(f"Yüzde formatı: {NumberFormatter.format_percentage(0.15)}")
+    
+    # DataValidator testleri
+    print("\nDataValidator Testleri:")
+    print(f"Email kontrolü: {DataValidator.validate_email('test@example.com')}")
+    print(f"Telefon kontrolü: {DataValidator.validate_phone('5551234567')}")
+

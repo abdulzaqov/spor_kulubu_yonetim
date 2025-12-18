@@ -121,3 +121,20 @@ class TestAdvancedFeatures(unittest.TestCase):
         self.assertEqual(growth, 50.0)
         
         # 100 -> 50 = %50 Azalış (-50)
+        shrink = am.calculate_growth(50, 100)
+        self.assertEqual(shrink, -50.0)
+        
+        # 0 -> 100 = %100 Artış kabulü
+        zero_start = am.calculate_growth(100, 0)
+        self.assertEqual(zero_start, 100.0)
+
+    # --- TEMİZLİK ---
+    @classmethod
+    def tearDownClass(cls):
+        """Test sonrası temizlik."""
+        if os.path.exists("test_backups"):
+            shutil.rmtree("test_backups")
+        print("[TEST] Temizlik tamamlandı.")
+
+if __name__ == '__main__':
+    unittest.main()

@@ -117,3 +117,20 @@ class BaseManager(ABC):
                 
             self.show_success_message(f"Rapor oluşturuldu: {filepath}")
             system_logger.log_info("HTML raporu başarıyla kaydedildi.", self.get_module_name())
+            
+        except Exception as e:
+            err_msg = f"HTML oluşturma hatası: {e}"
+            print(err_msg)
+            system_logger.log_error(err_msg, self.get_module_name())
+    
+    def show_success_message(self, message):
+        print("\n" + "="*40)
+        print(f"BAŞARILI: {message}")
+        print("="*40 + "\n")
+        system_logger.log_info(f"İşlem Başarılı: {message}", self.get_module_name())
+
+    def show_error_message(self, message):
+        print("\n" + "!"*40)
+        print(f"HATA: {message}")
+        print("!"*40 + "\n")
+        system_logger.log_error(f"Kullanıcı Hatası: {message}", self.get_module_name())
