@@ -1,0 +1,12 @@
+myenv/
+venv/
+env/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
+logs/*.txt
+backups/backup_*
+*.zip
+test.py
